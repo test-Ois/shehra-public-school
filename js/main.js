@@ -189,7 +189,7 @@
       note.className = 'lightbox-offline-note';
       note.setAttribute('role', 'status');
       note.textContent =
-        'This photograph is not saved offline. Reconnect to view it full size, or close to continue.';
+        'This photograph is not saved offline. Reconnect to view it full size, or close to continue';
       lbStage.replaceChildren(note);
     }, { once: true });
 
@@ -381,7 +381,7 @@
       let firstInvalid = null;
 
       if (!parentName) {
-        showError(parentInput, parentError, 'Please enter the parent or guardian name.');
+        showError(parentInput, parentError, 'Please enter the parent or guardian name');
         firstInvalid = firstInvalid || parentInput;
       }
 
@@ -389,7 +389,7 @@
         showError(
           phoneInput,
           phoneError,
-          'Please enter a valid 10-digit mobile number (for example, 82280 08442).'
+          'Please enter a valid 10-digit mobile number (for example, 82280 08442)'
         );
         firstInvalid = firstInvalid || phoneInput;
       }
@@ -416,7 +416,7 @@
       if (statusBox) {
         const msgEl = document.createElement('p');
         msgEl.textContent =
-          'Your enquiry message is ready. If WhatsApp did not open automatically, use the link below or call 082280 08442.';
+          'Your enquiry message is ready. If WhatsApp did not open automatically, use the link below or call 082280 08442';
         const fallback = document.createElement('a');
         fallback.href = waUrl;
         fallback.target = '_blank';
@@ -436,7 +436,412 @@
     });
   }
 
-  /* 6. Offline Service Worker registration */
+  /* 6. Interactive Scroll Progress Rail & Active Nav Highlight */
+  const progressBar = document.getElementById('scroll-progress');
+  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (progressBar) {
+    let rafPending = false;
+    const updateProgress = () => {
+      rafPending = false;
+      const docEl = document.documentElement;
+      const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const scheduleProgress = () => {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+    };
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    window.addEventListener('resize', scheduleProgress, { passive: true });
+    updateProgress();
+  }
+
+  const navLinks = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const linkById = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!visible.length) return;
+        const activeId = visible[0].target.id;
+        navLinks.forEach((a) => a.removeAttribute('aria-current'));
+        const activeLink = linkById.get(activeId);
+        if (activeLink) activeLink.setAttribute('aria-current', 'location');
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: [0.1, 0.3, 0.6] }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  /* 7. Interactive Hero Fact Explorer + Smart Form Prefill */
+  const FACT_DETAILS = {
+    classes: {
+      text: 'Pre-primary, Primary (Classes I to V), and Upper Primary (Classes VI to VIII) under one roof',
+      label: 'Enquire for Nursery',
+      href: '#admissions',
+      prefillClass: 'Nursery / Pre-Primary',
+      prefillBoarding: '',
+      openFaq: -1
+    },
+    medium: {
+      text: 'English-medium instruction supported by Hindi, Mathematics, Science, and Social Studies',
+      label: 'See learning stages',
+      href: '#academics',
+      prefillClass: '',
+      prefillBoarding: '',
+      openFaq: -1
+    },
+    curriculum: {
+      text: 'Instruction follows the CBSE curriculum pattern — ask the office for book lists and affiliation status',
+      label: 'Read CBSE FAQ',
+      href: '#faq',
+      prefillClass: '',
+      prefillBoarding: '',
+      openFaq: 1
+    },
+    boarding: {
+      text: 'Hostel option available for families seeking residential care — call for age, supervision, and fee details',
+      label: 'Enquire for Hostel',
+      href: '#admissions',
+      prefillClass: '',
+      prefillBoarding: 'Hostel enquiry',
+      openFaq: -1
+    }
+  };
+
+  const factTabs = Array.from(document.querySelectorAll('.fact-tab[data-fact-key]'));
+  const factPanel = document.getElementById('fact-panel');
+  const factText = document.getElementById('fact-detail-text');
+  const factAction = document.getElementById('fact-detail-action');
+  const classSelect = document.getElementById('f-class');
+  const boardingSelect = document.getElementById('f-boarding');
+
+  function activateFactTab(key, moveFocus) {
+    const data = FACT_DETAILS[key];
+    if (!data) return;
+    factTabs.forEach((tab) => {
+      const selected = tab.dataset.factKey === key;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected && factPanel) {
+        factPanel.setAttribute('aria-labelledby', tab.id);
+      }
+      if (selected && moveFocus) {
+        tab.focus();
+      }
+    });
+    if (factText) factText.textContent = data.text;
+    if (factAction) {
+      factAction.setAttribute('href', data.href);
+      const labelSpan = factAction.querySelector('span');
+      if (labelSpan) labelSpan.textContent = data.label;
+      factAction.dataset.prefillClass = data.prefillClass;
+      factAction.dataset.prefillBoarding = data.prefillBoarding;
+      factAction.dataset.openFaq = String(data.openFaq);
+    }
+  }
+
+  if (factTabs.length) {
+    factTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateFactTab(tab.dataset.factKey, false));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const nextIdx = (idx + (event.key === 'ArrowRight' ? 1 : -1) + factTabs.length) % factTabs.length;
+          activateFactTab(factTabs[nextIdx].dataset.factKey, true);
+        }
+      });
+    });
+  }
+
+  if (factAction) {
+    factAction.addEventListener('click', () => {
+      const pClass = factAction.dataset.prefillClass || '';
+      const pBoard = factAction.dataset.prefillBoarding || '';
+      const faqIdx = Number(factAction.dataset.openFaq || '-1');
+      if (pClass && classSelect) {
+        classSelect.value = pClass;
+      }
+      if (pBoard && boardingSelect) {
+        boardingSelect.value = pBoard;
+      }
+      if (faqIdx >= 0) {
+        const faqItems = document.querySelectorAll('#faq details.faq-item');
+        if (faqItems[faqIdx]) {
+          faqItems[faqIdx].open = true;
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-focus-enquiry]').forEach((cta) => {
+    cta.addEventListener('click', () => {
+      if (parentInput) {
+        window.setTimeout(() => {
+          parentInput.focus({ preventScroll: true });
+        }, 420);
+      }
+    });
+  });
+
+  /* 8. Interactive Hero Campus Showcase (Zero extra ATF bytes; lazy-swaps on demand) */
+  const HERO_SLIDES = [
+    {
+      avifLg: 'public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w, public/images/campus/morning-assembly-1079.avif 1079w',
+      avifSm: 'public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w',
+      webpLg: 'public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w, public/images/campus/morning-assembly-1079.webp 1079w',
+      webpSm: 'public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w',
+      jpg: 'public/images/campus/morning-assembly-800.jpg',
+      jpgSet: 'public/images/campus/morning-assembly-480.jpg 480w, public/images/campus/morning-assembly-800.jpg 800w',
+      w: 1079,
+      h: 783,
+      pos: 'center 45%',
+      alt: 'Elevated view of morning assembly at Shehra Public School with uniformed students standing in neat rows inside the brick-paved courtyard',
+      caption: 'Morning assembly in the school courtyard, Nakardei',
+      lightboxIndex: -1
+    },
+    {
+      avifLg: 'public/images/campus/morning-pt-courtyard-480.avif 480w, public/images/campus/morning-pt-courtyard-800.avif 800w, public/images/campus/morning-pt-courtyard-1080.avif 1080w',
+      avifSm: 'public/images/campus/morning-pt-courtyard-480.avif 480w, public/images/campus/morning-pt-courtyard-800.avif 800w',
+      webpLg: 'public/images/campus/morning-pt-courtyard-480.webp 480w, public/images/campus/morning-pt-courtyard-800.webp 800w, public/images/campus/morning-pt-courtyard-1080.webp 1080w',
+      webpSm: 'public/images/campus/morning-pt-courtyard-480.webp 480w, public/images/campus/morning-pt-courtyard-800.webp 800w',
+      jpg: 'public/images/campus/morning-pt-courtyard-800.jpg',
+      jpgSet: 'public/images/campus/morning-pt-courtyard-480.jpg 480w, public/images/campus/morning-pt-courtyard-800.jpg 800w',
+      w: 1080,
+      h: 788,
+      pos: 'center 30%',
+      alt: 'Students in four house colours and formal uniforms performing morning stretching exercises in front of the Shehra Public School building',
+      caption: 'Morning physical exercise in the courtyard in front of the school building',
+      lightboxIndex: -1
+    },
+    {
+      avifLg: 'public/images/classrooms/handprint-tree-activity-480.avif 480w, public/images/classrooms/handprint-tree-activity-800.avif 800w',
+      avifSm: 'public/images/classrooms/handprint-tree-activity-480.avif 480w, public/images/classrooms/handprint-tree-activity-800.avif 800w',
+      webpLg: 'public/images/classrooms/handprint-tree-activity-480.webp 480w, public/images/classrooms/handprint-tree-activity-800.webp 800w',
+      webpSm: 'public/images/classrooms/handprint-tree-activity-480.webp 480w, public/images/classrooms/handprint-tree-activity-800.webp 800w',
+      jpg: 'public/images/classrooms/handprint-tree-activity-800.jpg',
+      jpgSet: 'public/images/classrooms/handprint-tree-activity-480.jpg 480w, public/images/classrooms/handprint-tree-activity-800.jpg 800w',
+      w: 800,
+      h: 589,
+      pos: 'center 22%',
+      alt: 'Five young Shehra Public School students in uniform smiling behind a green handprint tree poster',
+      caption: 'Young learners creating a handprint tree chart during an activity session',
+      lightboxIndex: 0
+    },
+    {
+      avifLg: 'public/images/events/poster-presentation-gate-480.avif 480w, public/images/events/poster-presentation-gate-800.avif 800w, public/images/events/poster-presentation-gate-1080.avif 1080w',
+      avifSm: 'public/images/events/poster-presentation-gate-480.avif 480w, public/images/events/poster-presentation-gate-800.avif 800w',
+      webpLg: 'public/images/events/poster-presentation-gate-480.webp 480w, public/images/events/poster-presentation-gate-800.webp 800w, public/images/events/poster-presentation-gate-1080.webp 1080w',
+      webpSm: 'public/images/events/poster-presentation-gate-480.webp 480w, public/images/events/poster-presentation-gate-800.webp 800w',
+      jpg: 'public/images/events/poster-presentation-gate-800.jpg',
+      jpgSet: 'public/images/events/poster-presentation-gate-480.jpg 480w, public/images/events/poster-presentation-gate-800.jpg 800w',
+      w: 1080,
+      h: 472,
+      pos: 'center 42%',
+      alt: 'Group of Shehra Public School students and teachers holding handmade environment and water-saving posters in front of the entrance gate',
+      caption: 'Students and teachers presenting handmade posters at the main entrance gate',
+      lightboxIndex: 4
+    }
+  ];
+
+  const heroShowcase = document.getElementById('hero-showcase');
+  const heroStage = document.getElementById('hero-stage');
+  const heroImg = document.getElementById('hero-img');
+  const heroAvifLg = document.getElementById('hero-src-avif-lg');
+  const heroAvifSm = document.getElementById('hero-src-avif');
+  const heroWebpLg = document.getElementById('hero-src-webp-lg');
+  const heroWebpSm = document.getElementById('hero-src-webp');
+  const heroCaption = document.getElementById('hero-caption');
+  const heroCounter = document.getElementById('hero-slide-counter');
+  const heroTabs = Array.from(document.querySelectorAll('[data-hero-slide]'));
+  const heroPrev = document.getElementById('hero-prev');
+  const heroNext = document.getElementById('hero-next');
+  const heroPlay = document.getElementById('hero-play');
+  const heroZoom = document.getElementById('hero-zoom-btn');
+  const heroProgressFill = document.getElementById('hero-progress-fill');
+
+  if (heroShowcase && heroImg && heroTabs.length) {
+    const SLIDE_MS = 5000;
+    let heroIdx = 0;
+    let isPlaying = false;
+    let slideTimer = null;
+    let progressRaf = null;
+    let cycleStart = 0;
+    let touchStartX = null;
+
+    function resetProgressBar() {
+      if (progressRaf) {
+        window.cancelAnimationFrame(progressRaf);
+        progressRaf = null;
+      }
+      if (heroProgressFill) {
+        heroProgressFill.style.transform = 'scaleX(0)';
+      }
+    }
+
+    function runProgressTick() {
+      if (!isPlaying || !heroProgressFill) return;
+      const ratio = Math.min(1, (Date.now() - cycleStart) / SLIDE_MS);
+      heroProgressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (ratio < 1) {
+        progressRaf = window.requestAnimationFrame(runProgressTick);
+      }
+    }
+
+    function setHeroSlide(nextIndex, moveFocus) {
+      const total = HERO_SLIDES.length;
+      heroIdx = (nextIndex + total) % total;
+      const slide = HERO_SLIDES[heroIdx];
+
+      heroImg.classList.add('is-swapping');
+      window.setTimeout(() => {
+        if (heroAvifLg) heroAvifLg.srcset = slide.avifLg;
+        if (heroAvifSm) heroAvifSm.srcset = slide.avifSm;
+        if (heroWebpLg) heroWebpLg.srcset = slide.webpLg;
+        if (heroWebpSm) heroWebpSm.srcset = slide.webpSm;
+        heroImg.srcset = slide.jpgSet;
+        heroImg.src = slide.jpg;
+        heroImg.width = slide.w;
+        heroImg.height = slide.h;
+        heroImg.style.objectPosition = slide.pos;
+        heroImg.alt = slide.alt;
+        heroImg.classList.remove('is-swapping');
+      }, reducedMotionMq.matches ? 0 : 90);
+
+      if (heroCaption) heroCaption.textContent = slide.caption;
+      if (heroCounter) heroCounter.textContent = `0${heroIdx + 1} / 0${total}`;
+
+      heroTabs.forEach((tab) => {
+        const selected = Number(tab.dataset.heroSlide) === heroIdx;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && moveFocus) tab.focus();
+      });
+
+      if (isPlaying) {
+        cycleStart = Date.now();
+        resetProgressBar();
+        progressRaf = window.requestAnimationFrame(runProgressTick);
+      }
+    }
+
+    function stopSlideshow() {
+      isPlaying = false;
+      if (slideTimer) {
+        window.clearInterval(slideTimer);
+        slideTimer = null;
+      }
+      resetProgressBar();
+      if (heroPlay) {
+        heroPlay.setAttribute('aria-pressed', 'false');
+        heroPlay.setAttribute('aria-label', 'Play slideshow');
+      }
+    }
+
+    function startSlideshow() {
+      if (isPlaying) return;
+      isPlaying = true;
+      cycleStart = Date.now();
+      if (heroPlay) {
+        heroPlay.setAttribute('aria-pressed', 'true');
+        heroPlay.setAttribute('aria-label', 'Pause slideshow');
+      }
+      if (!reducedMotionMq.matches) {
+        progressRaf = window.requestAnimationFrame(runProgressTick);
+      }
+      slideTimer = window.setInterval(() => {
+        if (document.hidden) return;
+        setHeroSlide(heroIdx + 1, false);
+      }, SLIDE_MS);
+    }
+
+    function openHeroInLightbox() {
+      const slide = HERO_SLIDES[heroIdx];
+      if (slide.lightboxIndex >= 0 && triggers[slide.lightboxIndex]) {
+        openLightbox(slide.lightboxIndex, heroZoom || heroImg);
+      } else {
+        const gallerySection = document.getElementById('campus-life');
+        if (gallerySection) {
+          gallerySection.scrollIntoView({ behavior: reducedMotionMq.matches ? 'auto' : 'smooth' });
+        }
+      }
+    }
+
+    heroTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        stopSlideshow();
+        setHeroSlide(Number(tab.dataset.heroSlide), false);
+      });
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stopSlideshow();
+          const delta = event.key === 'ArrowRight' ? 1 : -1;
+          setHeroSlide(heroIdx + delta, true);
+        }
+      });
+    });
+
+    if (heroPrev) {
+      heroPrev.addEventListener('click', () => {
+        stopSlideshow();
+        setHeroSlide(heroIdx - 1, false);
+      });
+    }
+    if (heroNext) {
+      heroNext.addEventListener('click', () => {
+        stopSlideshow();
+        setHeroSlide(heroIdx + 1, false);
+      });
+    }
+    if (heroPlay) {
+      heroPlay.addEventListener('click', () => {
+        if (isPlaying) {
+          stopSlideshow();
+        } else {
+          startSlideshow();
+        }
+      });
+    }
+    if (heroZoom) {
+      heroZoom.addEventListener('click', openHeroInLightbox);
+    }
+    heroImg.addEventListener('click', openHeroInLightbox);
+
+    if (heroStage) {
+      heroStage.addEventListener('touchstart', (event) => {
+        if (event.touches && event.touches.length === 1) {
+          touchStartX = event.touches[0].clientX;
+        }
+      }, { passive: true });
+      heroStage.addEventListener('touchend', (event) => {
+        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) >= 40) {
+          stopSlideshow();
+          setHeroSlide(heroIdx + (dx < 0 ? 1 : -1), false);
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isPlaying) {
+        stopSlideshow();
+      }
+    });
+  }
+
+  /* 9. Offline Service Worker registration */
   if (
     'serviceWorker' in navigator &&
     (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')

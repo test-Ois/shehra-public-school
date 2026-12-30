@@ -3449,8 +3449,8 @@ class Tier2BoundaryAndEdgeCases(unittest.TestCase):
 
         ctx2, p2, _ = ENV.fresh_page(width=960, height=800)
         try:
-            dd_heights = p2.evaluate("() => Array.from(document.querySelectorAll('.fact-ledger dd')).map(d => d.getBoundingClientRect().height)")
-            self.assertTrue(all(h <= 34 for h in dd_heights), f"960x800 fact-ledger dd wrapped: {dd_heights}")
+            dd_heights = p2.evaluate("() => Array.from(document.querySelectorAll('.fact-ledger .fact-dd')).map(d => d.getBoundingClientRect().height)")
+            self.assertTrue(all(h <= 34 for h in dd_heights), f"960x800 fact-ledger values wrapped: {dd_heights}")
         finally:
             ctx2.close()
 

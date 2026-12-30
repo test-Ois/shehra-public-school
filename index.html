@@ -38,7 +38,7 @@
     imagesizes="530px"
     fetchpriority="high">
 
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 
   <script type="application/ld+json">
     {
@@ -182,6 +182,13 @@
         <rect width="20" height="20" x="2" y="2" rx="5"/>
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37ZM17.5 6.5h.01"/>
       </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <polygon points="6 4 20 12 6 20 6 4"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -241,61 +248,91 @@
         </div>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
   <div class="nav-scrim" id="nav-scrim" hidden></div>
 
   <main id="main-content">
-    <!-- 1. Hero — Split Editorial Layout -->
+    <!-- 1. Hero — Interactive Editorial Layout -->
     <section class="band band-paper hero" id="home" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="kicker">Nakardei, Sugauli · East Champaran</p>
-          <h1 id="hero-heading">A grounded start for young learners in Sugauli.</h1>
+          <h1 id="hero-heading">A grounded start for young learners in Sugauli</h1>
           <p class="hero-motto">“Come to Learn, Go to Serve”</p>
-          <p class="lead">Shehra Public School is a co-educational, English-medium school for Nursery to Class VIII, following the CBSE curriculum pattern. Our days begin with morning assembly and physical exercise, built around steady classroom learning and close contact with families.</p>
+          <p class="lead">Shehra Public School is a co-educational, English-medium school for Nursery to Class VIII, following the CBSE curriculum pattern. Our days begin with morning assembly and physical exercise, built around steady classroom learning and close contact with families</p>
+
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#admissions">Admission Enquiry</a>
+            <a class="btn btn-primary" href="#admissions" data-focus-enquiry>
+              <span>Admission Enquiry</span>
+              <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+            </a>
             <a class="btn btn-outline-navy" href="tel:+918228008442">
               <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
               <span>Call 082280 08442</span>
             </a>
           </div>
-          <dl class="fact-ledger">
-            <div>
-              <dt>Classes</dt>
-              <dd>Nursery to VIII</dd>
+
+          <div class="hero-quick-links" aria-label="Quick actions">
+            <a class="hero-quick-link" href="https://wa.me/918228008442" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="hero-quick-link" href="#faq">
+              <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
+              <span>Parent FAQ</span>
+            </a>
+            <a class="hero-quick-link" href="#contact">
+              <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg>
+              <span>Map &amp; Visit</span>
+            </a>
+          </div>
+
+          <div class="fact-explorer" aria-label="School snapshot">
+            <div class="fact-ledger" role="tablist" aria-label="Explore key school facts">
+              <button type="button" class="fact-tab" id="fact-tab-classes" role="tab" aria-selected="true" aria-controls="fact-panel" data-fact-key="classes">
+                <span class="fact-dt">Classes</span>
+                <span class="fact-dd">Nursery to VIII</span>
+              </button>
+              <button type="button" class="fact-tab" id="fact-tab-medium" role="tab" aria-selected="false" aria-controls="fact-panel" data-fact-key="medium" tabindex="-1">
+                <span class="fact-dt">Medium</span>
+                <span class="fact-dd">English</span>
+              </button>
+              <button type="button" class="fact-tab" id="fact-tab-curriculum" role="tab" aria-selected="false" aria-controls="fact-panel" data-fact-key="curriculum" tabindex="-1">
+                <span class="fact-dt">Curriculum</span>
+                <span class="fact-dd">CBSE pattern</span>
+              </button>
+              <button type="button" class="fact-tab" id="fact-tab-boarding" role="tab" aria-selected="false" aria-controls="fact-panel" data-fact-key="boarding" tabindex="-1">
+                <span class="fact-dt">Boarding</span>
+                <span class="fact-dd">Hostel option</span>
+              </button>
             </div>
-            <div>
-              <dt>Medium</dt>
-              <dd>English</dd>
+            <div class="fact-panel" id="fact-panel" role="tabpanel" aria-labelledby="fact-tab-classes" aria-live="polite">
+              <p class="fact-detail-text" id="fact-detail-text">Pre-primary, Primary (Classes I to V), and Upper Primary (Classes VI to VIII) under one roof</p>
+              <a class="fact-detail-action" id="fact-detail-action" href="#admissions" data-prefill-class="Nursery / Pre-Primary">
+                <span>Enquire for Nursery</span>
+                <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
+              </a>
             </div>
-            <div>
-              <dt>Curriculum</dt>
-              <dd>CBSE pattern</dd>
-            </div>
-            <div>
-              <dt>Boarding</dt>
-              <dd>Hostel option</dd>
-            </div>
-          </dl>
+          </div>
         </div>
 
-        <figure class="photo-figure">
-          <div class="photo-frame ratio-4-3">
-            <picture>
-              <source media="(min-width: 960px)" type="image/avif"
+        <figure class="photo-figure hero-showcase" id="hero-showcase" aria-label="Interactive campus photograph viewer">
+          <div class="photo-frame ratio-4-3 hero-stage" id="hero-stage">
+            <picture id="hero-picture">
+              <source id="hero-src-avif-lg" media="(min-width: 960px)" type="image/avif"
                 srcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w, public/images/campus/morning-assembly-1079.avif 1079w"
                 sizes="530px">
-              <source type="image/avif"
+              <source id="hero-src-avif" type="image/avif"
                 srcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w"
                 sizes="calc(100vw - 32px)">
-              <source media="(min-width: 960px)" type="image/webp"
+              <source id="hero-src-webp-lg" media="(min-width: 960px)" type="image/webp"
                 srcset="public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w, public/images/campus/morning-assembly-1079.webp 1079w"
                 sizes="530px">
-              <source type="image/webp"
+              <source id="hero-src-webp" type="image/webp"
                 srcset="public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w"
                 sizes="calc(100vw - 32px)">
-              <img class="pos-hero"
+              <img class="pos-hero" id="hero-img"
                 src="public/images/campus/morning-assembly-800.jpg"
                 srcset="public/images/campus/morning-assembly-480.jpg 480w, public/images/campus/morning-assembly-800.jpg 800w"
                 sizes="(min-width: 960px) 530px, calc(100vw - 32px)"
@@ -303,8 +340,37 @@
                 fetchpriority="high" decoding="sync"
                 alt="Elevated view of morning assembly at Shehra Public School with uniformed students standing in neat rows inside the brick-paved courtyard">
             </picture>
+            <div class="hero-stage-progress" aria-hidden="true">
+              <span class="hero-stage-progress-fill" id="hero-progress-fill"></span>
+            </div>
+            <button type="button" class="hero-zoom-btn" id="hero-zoom-btn" aria-label="View full-size gallery">
+              <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
+            </button>
           </div>
-          <figcaption class="photo-caption">Morning assembly in the school courtyard, Nakardei.</figcaption>
+
+          <div class="hero-showcase-controls">
+            <div class="hero-slide-tabs" role="tablist" aria-label="Choose campus view">
+              <button type="button" class="hero-slide-tab" role="tab" aria-selected="true" data-hero-slide="0">Assembly</button>
+              <button type="button" class="hero-slide-tab" role="tab" aria-selected="false" data-hero-slide="1" tabindex="-1">Exercise</button>
+              <button type="button" class="hero-slide-tab" role="tab" aria-selected="false" data-hero-slide="2" tabindex="-1">Activity</button>
+              <button type="button" class="hero-slide-tab" role="tab" aria-selected="false" data-hero-slide="3" tabindex="-1">Gate</button>
+            </div>
+            <div class="hero-nav-btns">
+              <span class="hero-slide-counter" id="hero-slide-counter" aria-live="polite">01 / 04</span>
+              <button type="button" class="hero-icon-btn" id="hero-prev" aria-label="Previous campus view">
+                <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg>
+              </button>
+              <button type="button" class="hero-icon-btn hero-play-btn" id="hero-play" aria-label="Play slideshow" aria-pressed="false">
+                <svg viewBox="0 0 24 24" class="icon icon-sm icon-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+                <svg viewBox="0 0 24 24" class="icon icon-sm icon-pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+              </button>
+              <button type="button" class="hero-icon-btn" id="hero-next" aria-label="Next campus view">
+                <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <figcaption class="photo-caption hero-caption" id="hero-caption">Morning assembly in the school courtyard, Nakardei</figcaption>
         </figure>
       </div>
     </section>
@@ -336,14 +402,14 @@
                 alt="Students in four house colours and formal uniforms performing morning stretching exercises in front of the blue-and-white Shehra Public School building">
             </picture>
           </div>
-          <figcaption class="photo-caption">Students taking part in morning physical exercise in the courtyard.</figcaption>
+          <figcaption class="photo-caption">Students taking part in morning physical exercise in the courtyard</figcaption>
         </figure>
 
         <div>
           <p class="kicker">About the School</p>
-          <h2 id="about-heading">Steady habits, clear foundations, and care close to home.</h2>
-          <p class="prose">Located in Nakardei in Sugauli block, Shehra Public School serves families across nearby villages with daily schooling from the early years through Class VIII. Our entrance gate reads “Come to Learn, Go to Serve” — a simple reminder that good schooling builds both careful study and respect for others.</p>
-          <p class="prose">The school brings students together each morning for assembly and exercise (campus signage notes 2024 under the Shehra Welfare Trust). Students wear house colours for team activities and take part in art, observance days, and local sports. For families who need residential care, a hostel option is available — please speak with the school office for current availability and care arrangements.</p>
+          <h2 id="about-heading">Steady habits, clear foundations, and care close to home</h2>
+          <p class="prose">Located in Nakardei in Sugauli block, Shehra Public School serves families across nearby villages with daily schooling from the early years through Class VIII. Our entrance gate reads “Come to Learn, Go to Serve” — a simple reminder that good schooling builds both careful study and respect for others</p>
+          <p class="prose">The school brings students together each morning for assembly and exercise (campus signage notes 2024 under the Shehra Welfare Trust). Students wear house colours for team activities and take part in art, observance days, and local sports. For families who need residential care, a hostel option is available — please speak with the school office for current availability and care arrangements</p>
 
           <dl class="meta-list">
             <div class="meta-row">
@@ -356,7 +422,7 @@
             </div>
             <div class="meta-row">
               <dt>School office</dt>
-              <dd>Call or visit for timings, hostel details, and fee information.</dd>
+              <dd>Call or visit for timings, hostel details, and fee information</dd>
             </div>
           </dl>
 
@@ -373,8 +439,8 @@
       <div class="container">
         <div class="section-intro">
           <p class="kicker">Academics &amp; Stages</p>
-          <h2 id="academics-heading">From early years to Class VIII.</h2>
-          <p class="lead">Instruction follows the CBSE curriculum pattern, moving step by step from early reading and number sense to independent study by Class VIII. Please ask the school office for the current book list and affiliation details.</p>
+          <h2 id="academics-heading">From early years to Class VIII</h2>
+          <p class="lead">Instruction follows the CBSE curriculum pattern, moving step by step from early reading and number sense to independent study by Class VIII. Please ask the school office for the current book list and affiliation details</p>
         </div>
 
         <ol class="stage-ledger">
@@ -384,7 +450,7 @@
               <h3>Pre-Primary</h3>
               <span class="stage-range">Nursery / early years</span>
             </div>
-            <p class="stage-desc">Early reading readiness, handwriting, counting, songs, art and craft, and calm classroom routines that help young children feel comfortable at school. Please confirm current pre-primary sections with the office.</p>
+            <p class="stage-desc">Early reading readiness, handwriting, counting, songs, art and craft, and calm classroom routines that help young children feel comfortable at school. Please confirm current pre-primary sections with the office</p>
           </li>
           <li class="stage-row">
             <div class="stage-meta">
@@ -392,7 +458,7 @@
               <h3>Primary</h3>
               <span class="stage-range">Classes I to V</span>
             </div>
-            <p class="stage-desc">Core English, Hindi, Mathematics, and Environmental Studies, supported by drawing, handmade posters, and regular speaking activities that build clear reading and writing habits.</p>
+            <p class="stage-desc">Core English, Hindi, Mathematics, and Environmental Studies, supported by drawing, handmade posters, and regular speaking activities that build clear reading and writing habits</p>
           </li>
           <li class="stage-row">
             <div class="stage-meta">
@@ -400,11 +466,11 @@
               <h3>Upper Primary</h3>
               <span class="stage-range">Classes VI to VIII</span>
             </div>
-            <p class="stage-desc">Subject-based learning in languages, Mathematics, Science, and Social Studies, building steady revision habits and preparation for secondary school from Class IX onward.</p>
+            <p class="stage-desc">Subject-based learning in languages, Mathematics, Science, and Social Studies, building steady revision habits and preparation for secondary school from Class IX onward</p>
           </li>
         </ol>
 
-        <p class="academics-note">Alongside classroom lessons, students take part in morning exercise, four colour-coded house groups for team activities, hands-on art projects, and school observances.</p>
+        <p class="academics-note">Alongside classroom lessons, students take part in morning exercise, four colour-coded house groups for team activities, hands-on art projects, and school observances</p>
       </div>
     </section>
 
@@ -413,8 +479,8 @@
       <div class="container">
         <div class="section-intro">
           <p class="kicker">School Life</p>
-          <h2 id="life-heading">Inside the courtyard and on stage.</h2>
-          <p class="lead">Photographs from regular mornings, classroom activities, celebrations, and sports at Shehra Public School. Select any photograph to view it larger.</p>
+          <h2 id="life-heading">Inside the courtyard and on stage</h2>
+          <p class="lead">Photographs from regular mornings, classroom activities, celebrations, and sports at Shehra Public School. Select any photograph to view it larger</p>
         </div>
 
         <div class="gallery-grid">
@@ -427,7 +493,7 @@
               data-lite-src="public/images/classrooms/handprint-tree-activity-480.webp"
               data-full-jpg="public/images/classrooms/handprint-tree-activity-800.jpg"
               data-alt="Five young Shehra Public School students in uniform smiling behind a green handprint tree poster"
-              data-caption="Young learners creating a handprint tree chart during an activity session."
+              data-caption="Young learners creating a handprint tree chart during an activity session"
               aria-label="Enlarge photograph: Young learners creating a handprint tree chart">
               <picture>
                 <source type="image/avif"
@@ -448,7 +514,7 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Young learners creating a handprint tree chart during an activity session.</figcaption>
+            <figcaption class="photo-caption">Young learners creating a handprint tree chart during an activity session</figcaption>
           </figure>
 
           <figure class="gallery-figure">
@@ -460,7 +526,7 @@
               data-lite-src="public/images/events/world-environment-day-480.webp"
               data-full-jpg="public/images/events/world-environment-day-800.jpg"
               data-alt="Students gathered in the courtyard holding hand-painted letters spelling World Environment Day"
-              data-caption="Students marking World Environment Day in the school courtyard."
+              data-caption="Students marking World Environment Day in the school courtyard"
               aria-label="Enlarge photograph: Students marking World Environment Day">
               <picture>
                 <source type="image/avif"
@@ -481,7 +547,7 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Students marking World Environment Day in the school courtyard.</figcaption>
+            <figcaption class="photo-caption">Students marking World Environment Day in the school courtyard</figcaption>
           </figure>
 
           <figure class="gallery-figure">
@@ -493,7 +559,7 @@
               data-lite-src="public/images/achievements/cricket-medals-stage-480.webp"
               data-full-jpg="public/images/achievements/cricket-medals-stage-800.jpg"
               data-alt="Students wearing medals with cricket bats and two trophies on the Shehra Public School stage"
-              data-caption="Cricket tournament participants displaying medals, bats, and trophies on stage."
+              data-caption="Cricket tournament participants displaying medals, bats, and trophies on stage"
               aria-label="Enlarge photograph: Cricket tournament participants on stage">
               <picture>
                 <source type="image/avif"
@@ -514,7 +580,7 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Cricket tournament participants displaying medals, bats, and trophies on stage.</figcaption>
+            <figcaption class="photo-caption">Cricket tournament participants displaying medals, bats, and trophies on stage</figcaption>
           </figure>
 
           <figure class="gallery-figure">
@@ -526,7 +592,7 @@
               data-lite-src="public/images/campus/formal-assembly-480.webp"
               data-full-jpg="public/images/campus/formal-assembly-800.jpg"
               data-alt="Students in cream shirts and navy uniforms standing in ordered lines during morning assembly"
-              data-caption="Students lined up in formal school uniform during morning assembly."
+              data-caption="Students lined up in formal school uniform during morning assembly"
               aria-label="Enlarge photograph: Formal morning assembly">
               <picture>
                 <source type="image/avif"
@@ -547,7 +613,7 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Students lined up in formal school uniform during morning assembly.</figcaption>
+            <figcaption class="photo-caption">Students lined up in formal school uniform during morning assembly</figcaption>
           </figure>
         </div>
 
@@ -563,7 +629,7 @@
               data-lite-src="public/images/events/poster-presentation-gate-480.webp"
               data-full-jpg="public/images/events/poster-presentation-gate-1080.jpg"
               data-alt="Group of Shehra Public School students and teachers holding handmade environment and water-saving posters in front of the entrance gate"
-              data-caption="Students and teachers presenting handmade water-conservation and environment posters at the entrance gate."
+              data-caption="Students and teachers presenting handmade water-conservation and environment posters at the entrance gate"
               aria-label="Enlarge photograph: Poster presentation at the entrance gate">
               <picture>
                 <source type="image/avif"
@@ -584,7 +650,7 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Students and teachers presenting handmade water-conservation and environment posters at the entrance gate.</figcaption>
+            <figcaption class="photo-caption">Students and teachers presenting handmade water-conservation and environment posters at the entrance gate</figcaption>
           </figure>
 
           <figure class="gallery-figure">
@@ -596,7 +662,7 @@
               data-lite-src="public/images/achievements/prize-distribution-480.webp"
               data-full-jpg="public/images/achievements/prize-distribution-1080.jpg"
               data-alt="Students wearing medals standing on stage with teachers and community elders after a school prize ceremony"
-              data-caption="Medal winners standing with teachers and community members after a prize distribution ceremony."
+              data-caption="Medal winners standing with teachers and community members after a prize distribution ceremony"
               aria-label="Enlarge photograph: Prize distribution ceremony">
               <picture>
                 <source type="image/avif"
@@ -617,7 +683,7 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Medal winners standing with teachers and community members after a prize distribution ceremony.</figcaption>
+            <figcaption class="photo-caption">Medal winners standing with teachers and community members after a prize distribution ceremony</figcaption>
           </figure>
 
           <figure class="gallery-figure">
@@ -629,7 +695,7 @@
               data-lite-src="public/images/events/stage-observance-480.webp"
               data-full-jpg="public/images/events/stage-observance-1080.jpg"
               data-alt="Uniformed students standing on the Shehra Public School stage around a framed portrait during a school observance"
-              data-caption="Students gathered on stage during a commemorative school observance."
+              data-caption="Students gathered on stage during a commemorative school observance"
               aria-label="Enlarge photograph: Commemorative school observance">
               <picture>
                 <source type="image/avif"
@@ -650,11 +716,11 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
               </span>
             </button>
-            <figcaption class="photo-caption">Students gathered on stage during a commemorative school observance.</figcaption>
+            <figcaption class="photo-caption">Students gathered on stage during a commemorative school observance</figcaption>
           </figure>
         </div>
 
-        <p class="gallery-closing">All photographs are from Shehra Public School events. Additional classroom, hostel, and visit details are shared directly at the school office.</p>
+        <p class="gallery-closing">All photographs are from Shehra Public School events. Additional classroom, hostel, and visit details are shared directly at the school office</p>
       </div>
     </section>
 
@@ -663,8 +729,8 @@
       <div class="container admissions-grid">
         <div>
           <p class="kicker kicker-light">Admissions</p>
-          <h2 id="admissions-heading">Enquire about admission or arrange a school visit.</h2>
-          <p class="lead">Send your details using the form to open a pre-filled WhatsApp message to the school office, or call us directly to check seat availability, fees, and timings.</p>
+          <h2 id="admissions-heading">Enquire about admission or arrange a school visit</h2>
+          <p class="lead">Send your details using the form to open a pre-filled WhatsApp message to the school office, or call us directly to check seat availability, fees, and timings</p>
           <a class="admissions-call-link" href="tel:+918228008442">
             <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
             <span>Call 082280 08442</span>
@@ -678,19 +744,19 @@
             <ul>
               <li>
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span>Seat availability and age guidelines for Nursery to Class VIII.</span>
+                <span>Seat availability and age guidelines for Nursery to Class VIII</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span>Day scholar and hostel options, including care arrangements and daily routine.</span>
+                <span>Day scholar and hostel options, including care arrangements and daily routine</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span>Current fee schedule, book list, and academic session calendar.</span>
+                <span>Current fee schedule, book list, and academic session calendar</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span>Documents required for registration (for example, birth record or transfer certificate).</span>
+                <span>Documents required for registration (for example, birth record or transfer certificate)</span>
               </li>
             </ul>
           </details>
@@ -707,7 +773,7 @@
             <div class="field">
               <label for="f-phone">Mobile number <span class="required-mark" aria-hidden="true">*</span></label>
               <input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" required aria-describedby="phone-hint phone-error">
-              <p id="phone-hint" class="field-hint">10-digit Indian mobile number.</p>
+              <p id="phone-hint" class="field-hint">10-digit Indian mobile number</p>
               <p id="phone-error" class="field-error" role="alert"></p>
             </div>
 
@@ -752,8 +818,8 @@
                 <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg>
                 <span>Send Enquiry on WhatsApp</span>
               </button>
-              <p class="form-helper">Opens a pre-filled message in WhatsApp. Prefer to talk? <a class="inline-phone-link" href="tel:+918228008442">Call 082280 08442</a>.</p>
-              <noscript><p class="field-hint">Without JavaScript, please call <a href="tel:+918228008442">082280 08442</a> or message us on <a href="https://wa.me/918228008442">WhatsApp</a> directly.</p></noscript>
+              <p class="form-helper">Opens a pre-filled message in WhatsApp. Prefer to talk? <a class="inline-phone-link" href="tel:+918228008442">Call 082280 08442</a></p>
+              <noscript><p class="field-hint">Without JavaScript, please call <a href="tel:+918228008442">082280 08442</a> or message us on <a href="https://wa.me/918228008442">WhatsApp</a> directly</p></noscript>
             </div>
 
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
@@ -767,8 +833,8 @@
       <div class="container faq-layout">
         <div class="faq-intro">
           <p class="kicker">FAQ</p>
-          <h2 id="faq-heading">Common questions from parents.</h2>
-          <p class="lead">Straightforward answers based on verified school details. For anything specific to your child’s class or session, please call <a class="faq-phone-link" href="tel:+918228008442">082280 08442</a>.</p>
+          <h2 id="faq-heading">Common questions from parents</h2>
+          <p class="lead">Straightforward answers based on verified school details. For anything specific to your child’s class or session, please call <a class="faq-phone-link" href="tel:+918228008442">082280 08442</a></p>
         </div>
 
         <div class="faq-list">
@@ -778,7 +844,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>Shehra Public School is a co-educational, English-medium school for Nursery to Class VIII. Please call 082280 08442 to confirm current pre-primary sections and seat availability.</p>
+              <p>Shehra Public School is a co-educational, English-medium school for Nursery to Class VIII. Please call 082280 08442 to confirm current pre-primary sections and seat availability</p>
             </div>
           </details>
 
@@ -788,7 +854,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>Instruction follows the CBSE curriculum pattern from early years through Class VIII. Please contact the school office directly for current board affiliation status, recognition, or UDISE details.</p>
+              <p>Instruction follows the CBSE curriculum pattern from early years through Class VIII. Please contact the school office directly for current board affiliation status, recognition, or UDISE details</p>
             </div>
           </details>
 
@@ -798,7 +864,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>Yes, a hostel option is available for families who need residential care. Please call or visit the school office for eligibility, age guidelines, supervision, meals, and fee details.</p>
+              <p>Yes, a hostel option is available for families who need residential care. Please call or visit the school office for eligibility, age guidelines, supervision, meals, and fee details</p>
             </div>
           </details>
 
@@ -808,7 +874,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>Send a pre-filled WhatsApp enquiry through the <a href="#admissions">Admissions form</a>, call 082280 08442, or visit the campus in Nakardei, Sugauli, East Champaran, Bihar – 845431. We recommend calling ahead to confirm visiting hours and required documents.</p>
+              <p>Send a pre-filled WhatsApp enquiry through the <a href="#admissions">Admissions form</a>, call 082280 08442, or visit the campus in Nakardei, Sugauli, East Champaran, Bihar – 845431. We recommend calling ahead to confirm visiting hours and required documents</p>
             </div>
           </details>
 
@@ -818,7 +884,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>Timings and fee schedules vary by class and academic session. Please call 082280 08442 or visit the office directly for current summer and winter timings, the fee schedule, and the book list.</p>
+              <p>Timings and fee schedules vary by class and academic session. Please call 082280 08442 or visit the office directly for current summer and winter timings, the fee schedule, and the book list</p>
             </div>
           </details>
 
@@ -828,7 +894,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>School days begin with morning assembly and physical exercise in the courtyard. Students wear four colour-coded house groups for team activities and take part in art projects, school observances, and sports such as cricket.</p>
+              <p>School days begin with morning assembly and physical exercise in the courtyard. Students wear four colour-coded house groups for team activities and take part in art projects, school observances, and sports such as cricket</p>
             </div>
           </details>
 
@@ -838,7 +904,7 @@
               <svg viewBox="0 0 24 24" class="icon icon-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>The school is located in Nakardei, Sugauli, East Champaran, Bihar – 845431. You can view the embedded map and open directions in Google Maps in the <a href="#contact">Visit &amp; Contact section</a> below.</p>
+              <p>The school is located in Nakardei, Sugauli, East Champaran, Bihar – 845431. You can view the embedded map and open directions in Google Maps in the <a href="#contact">Visit &amp; Contact section</a> below</p>
             </div>
           </details>
         </div>
@@ -850,8 +916,8 @@
       <div class="container">
         <div class="section-intro">
           <p class="kicker">Visit &amp; Contact</p>
-          <h2 id="contact-heading">Find us in Nakardei, Sugauli.</h2>
-          <p class="lead">Call, write, or visit the campus for admission enquiries, school timings, and general questions.</p>
+          <h2 id="contact-heading">Find us in Nakardei, Sugauli</h2>
+          <p class="lead">Call, write, or visit the campus for admission enquiries, school timings, and general questions</p>
         </div>
 
         <div class="contact-grid">
@@ -980,7 +1046,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Shehra Public School. All rights reserved.</p>
+        <p>© <span id="year">2026</span> Shehra Public School — All rights reserved</p>
       </div>
     </div>
   </footer>
@@ -1027,6 +1093,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>
