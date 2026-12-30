@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sps-v4';
+const CACHE_NAME = 'sps-v6';
 
 // Intentionally small core shell so low-data mobile users never download the full gallery on install.
 // Bump CACHE_NAME, CORE_SHELL ?v= params, and index.html ?v= params together on every CSS/JS change.
@@ -6,8 +6,8 @@ const CORE_SHELL = [
   './',
   './index.html',
   './offline.html',
-  './css/styles.css?v=4',
-  './js/main.js?v=4',
+  './css/styles.css?v=6',
+  './js/main.js?v=6',
   './manifest.webmanifest',
   './public/images/branding/shehra-crest.svg',
   './public/images/branding/favicon-32.png',

@@ -39,7 +39,7 @@
   const menuBtn = document.getElementById('menu');
   const nav = document.getElementById('links');
   const scrim = document.getElementById('nav-scrim');
-  const desktopMq = window.matchMedia('(min-width: 1024px)');
+  const desktopMq = window.matchMedia('(min-width: 900px)');
   const navBackgroundSelectors = ['#main-content', '.site-footer', '.mobile-action-bar'];
 
   function getNavFocusable() {
@@ -440,23 +440,44 @@
   const progressBar = document.getElementById('scroll-progress');
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (progressBar) {
-    let rafPending = false;
-    const updateProgress = () => {
-      rafPending = false;
+    let currentRatio = 0;
+    let targetRatio = 0;
+    let rafId = null;
+
+    const getRatio = () => {
       const docEl = document.documentElement;
       const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      return maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
     };
+
+    const tickProgress = () => {
+      rafId = null;
+      if (reducedMotionMq.matches) {
+        currentRatio = targetRatio;
+        progressBar.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
+        return;
+      }
+      const diff = targetRatio - currentRatio;
+      if (Math.abs(diff) < 0.0008) {
+        currentRatio = targetRatio;
+        progressBar.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
+        return;
+      }
+      currentRatio += diff * 0.22;
+      progressBar.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
+      rafId = window.requestAnimationFrame(tickProgress);
+    };
+
     const scheduleProgress = () => {
-      if (!rafPending) {
-        rafPending = true;
-        window.requestAnimationFrame(updateProgress);
+      targetRatio = getRatio();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tickProgress);
       }
     };
     window.addEventListener('scroll', scheduleProgress, { passive: true });
     window.addEventListener('resize', scheduleProgress, { passive: true });
-    updateProgress();
+    currentRatio = targetRatio = getRatio();
+    progressBar.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
   }
 
   const navLinks = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
@@ -539,14 +560,23 @@
         tab.focus();
       }
     });
-    if (factText) factText.textContent = data.text;
-    if (factAction) {
-      factAction.setAttribute('href', data.href);
-      const labelSpan = factAction.querySelector('span');
-      if (labelSpan) labelSpan.textContent = data.label;
-      factAction.dataset.prefillClass = data.prefillClass;
-      factAction.dataset.prefillBoarding = data.prefillBoarding;
-      factAction.dataset.openFaq = String(data.openFaq);
+    const applyContent = () => {
+      if (factText) factText.textContent = data.text;
+      if (factAction) {
+        factAction.setAttribute('href', data.href);
+        const labelSpan = factAction.querySelector('span');
+        if (labelSpan) labelSpan.textContent = data.label;
+        factAction.dataset.prefillClass = data.prefillClass;
+        factAction.dataset.prefillBoarding = data.prefillBoarding;
+        factAction.dataset.openFaq = String(data.openFaq);
+      }
+      if (factPanel) factPanel.classList.remove('is-updating');
+    };
+    if (factPanel && !reducedMotionMq.matches) {
+      factPanel.classList.add('is-updating');
+      window.setTimeout(applyContent, 110);
+    } else {
+      applyContent();
     }
   }
 
@@ -841,7 +871,85 @@
     });
   }
 
-  /* 9. Offline Service Worker registration */
+  /* 9. Smooth Blur-Fade Scroll Reveal (Below-the-fold only; instant Hero LCP) */
+  if (!reducedMotionMq.matches && 'IntersectionObserver' in window) {
+    const revealSelectors = [
+      '#about .photo-figure',
+      '#about .about-grid > div',
+      '#academics .section-intro',
+      '#academics .stage-row',
+      '#academics .academics-note',
+      '#campus-life .section-intro',
+      '#campus-life .gallery-figure',
+      '#campus-life .gallery-subheading',
+      '#campus-life .gallery-closing',
+      '#admissions .admissions-grid > div',
+      '#faq .faq-intro',
+      '#faq .faq-item',
+      '#contact .section-intro',
+      '#contact .contact-row',
+      '#contact .map-container',
+      '.site-footer .footer-grid > div'
+    ];
+
+    const targets = Array.from(document.querySelectorAll(revealSelectors.join(',')));
+    if (targets.length) {
+      const staggerCounters = new WeakMap();
+      targets.forEach((el) => {
+        el.setAttribute('data-reveal', '');
+        const parent = el.parentElement;
+        if (parent) {
+          const idx = staggerCounters.get(parent) || 0;
+          staggerCounters.set(parent, idx + 1);
+          const delayMs = Math.min(idx * 55, 165);
+          if (delayMs > 0) {
+            el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+          }
+        }
+      });
+
+      const showElement = (el) => {
+        el.classList.add('is-visible');
+      };
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              showElement(entry.target);
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+      );
+
+      const revealAboveAndInView = () => {
+        const thresholdY = window.innerHeight * 1.04;
+        targets.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          if (el.getBoundingClientRect().top <= thresholdY) {
+            showElement(el);
+            revealObserver.unobserve(el);
+          }
+        });
+      };
+
+      targets.forEach((el) => {
+        if (el.getBoundingClientRect().top <= window.innerHeight * 1.02) {
+          showElement(el);
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+
+      document.documentElement.classList.add('reveal-enabled');
+      window.addEventListener('scroll', revealAboveAndInView, { passive: true });
+      window.addEventListener('hashchange', () => window.setTimeout(revealAboveAndInView, 80));
+    }
+  }
+
+  /* 10. Offline Service Worker registration */
   if (
     'serviceWorker' in navigator &&
     (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')

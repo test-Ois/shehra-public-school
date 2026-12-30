@@ -3362,7 +3362,7 @@ class Tier2BoundaryAndEdgeCases(unittest.TestCase):
                 metrics = page.evaluate("""() => {
                     const ov = document.documentElement.scrollWidth - document.documentElement.clientWidth;
                     const brand = document.querySelector('.brand').getBoundingClientRect();
-                    const rightEl = document.querySelector(window.innerWidth >= 1024 ? '.site-nav' : '#menu').getBoundingClientRect();
+                    const rightEl = document.querySelector(window.innerWidth >= 900 ? '.site-nav' : '#menu').getBoundingClientRect();
                     const collide = !(brand.right <= rightEl.left + 1 || brand.bottom <= rightEl.top + 1 || brand.top >= rightEl.bottom - 1);
                     return { ov, collide };
                 }""")
