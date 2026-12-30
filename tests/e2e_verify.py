@@ -3645,7 +3645,7 @@ class Tier3CrossFeaturePairwise(unittest.TestCase):
             off_title = page.title().lower()
             off_body = page.evaluate("() => document.body.innerText")
             self.assertIn("offline", off_title + " " + off_body.lower(), f"Uncached offline route did not serve offline.html (title={off_title!r})")
-            self.assertNotIn("A grounded start for young learners", off_body, "Uncached offline route silently returned homepage")
+            self.assertNotIn("Shaping confident learners", off_body, "Uncached offline route silently returned homepage")
             self.assertGreater(page.locator(f'a[href^="{PHONE_HREF}"]').count(), 0, "Offline fallback missing clickable tel: link")
             self.assertIn("Nakardei", off_body)
         finally:
@@ -3830,7 +3830,7 @@ class Tier4ParentScenarios(unittest.TestCase):
             offline_body = page.evaluate("() => document.body.innerText")
             offline_text = normalize_ws(offline_body).lower()
             self.assertIn("offline", offline_title + " " + offline_text, f"Expected offline.html on uncached route, got title={offline_title!r}")
-            self.assertNotIn("a grounded start for young learners", offline_text, "Uncached route silently returned homepage")
+            self.assertNotIn("shaping confident learners", offline_text, "Uncached route silently returned homepage")
             self.assertIn("nakardei", offline_text)
             self.assertGreater(page.locator(f'a[href^="{PHONE_HREF}"]').count(), 0)
         finally:

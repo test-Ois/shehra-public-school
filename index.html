@@ -12,7 +12,7 @@
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="Shehra Public School">
   <meta property="og:title" content="Shehra Public School — Nakardei, Sugauli, East Champaran">
-  <meta property="og:description" content="Co-educational, English-medium schooling from Nursery to Class VIII, following the CBSE curriculum pattern, with a hostel option. Come to Learn, Go to Serve.">
+  <meta property="og:description" content="Co-educational, English-medium schooling from Nursery to Class VIII, following the CBSE curriculum pattern, with a hostel option. Knowledge, Character &amp; Discipline">
   <meta property="og:url" content="https://shehra-public-school.vercel.app/">
   <meta property="og:image" content="https://shehra-public-school.vercel.app/public/images/branding/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shehra Public School — Nakardei, Sugauli">
-  <meta name="twitter:description" content="Co-educational, English-medium schooling from Nursery to Class VIII in East Champaran, Bihar. Come to Learn, Go to Serve.">
+  <meta name="twitter:description" content="Co-educational, English-medium schooling from Nursery to Class VIII in East Champaran, Bihar. Knowledge, Character &amp; Discipline">
   <meta name="twitter:image" content="https://shehra-public-school.vercel.app/public/images/branding/og-image.jpg">
 
   <link rel="icon" type="image/svg+xml" href="public/images/branding/shehra-crest.svg">
@@ -31,14 +31,14 @@
 
   <link rel="preload" as="image" type="image/avif" media="(max-width: 959px)"
     imagesrcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w"
-    imagesizes="calc(100vw - 32px)"
+    imagesizes="100vw"
     fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(min-width: 960px)"
     imagesrcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w, public/images/campus/morning-assembly-1079.avif 1079w"
-    imagesizes="620px"
+    imagesizes="100vw"
     fetchpriority="high">
 
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 
   <script type="application/ld+json">
     {
@@ -219,7 +219,7 @@
         <img class="brand-crest" src="public/images/branding/shehra-crest.svg" alt="" aria-hidden="true" width="44" height="44">
         <span class="brand-text">
           <span class="brand-name">SHEHRA PUBLIC SCHOOL</span>
-          <span class="brand-motto">Come to Learn, Go to Serve</span>
+          <span class="brand-motto">Knowledge, Character &amp; Discipline</span>
         </span>
       </a>
 
@@ -253,82 +253,84 @@
   <div class="nav-scrim" id="nav-scrim" hidden></div>
 
   <main id="main-content">
-    <!-- 1. Hero — Calm Editorial Split Layout -->
-    <section class="hero" id="home" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
+    <!-- 1. Hero — Full-Bleed Auto-Playing Campus Background Slideshow -->
+    <section class="hero hero-fullbleed" id="home" aria-labelledby="hero-heading" aria-roledescription="carousel" aria-label="Shehra Public School campus highlights">
+      <div class="hero-bg-layers" id="hero-bg-layers" aria-hidden="true">
+        <div class="hero-bg-slide is-active" data-bg-slide="0">
+          <picture>
+            <source media="(min-width: 960px)" type="image/avif"
+              srcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w, public/images/campus/morning-assembly-1079.avif 1079w"
+              sizes="100vw">
+            <source type="image/avif"
+              srcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w"
+              sizes="100vw">
+            <source media="(min-width: 960px)" type="image/webp"
+              srcset="public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w, public/images/campus/morning-assembly-1079.webp 1079w"
+              sizes="100vw">
+            <source type="image/webp"
+              srcset="public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w"
+              sizes="100vw">
+            <img class="pos-hero"
+              src="public/images/campus/morning-assembly-800.jpg"
+              srcset="public/images/campus/morning-assembly-480.jpg 480w, public/images/campus/morning-assembly-800.jpg 800w"
+              sizes="100vw"
+              width="1079" height="783"
+              fetchpriority="high" decoding="sync"
+              alt="">
+          </picture>
+        </div>
+        <div class="hero-bg-slide" data-bg-slide="1"></div>
+        <div class="hero-bg-slide" data-bg-slide="2"></div>
+        <div class="hero-bg-slide" data-bg-slide="3"></div>
+        <div class="hero-bg-slide" data-bg-slide="4"></div>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-foreground">
         <div class="hero-copy">
-          <p class="kicker kicker-ruled">Nakardei, Sugauli · East Champaran</p>
-          <h1 id="hero-heading">A grounded start for young learners in Sugauli</h1>
-          <p class="hero-motto">“Come to Learn, Go to Serve”</p>
-          <p class="lead">Co-educational, English-medium schooling from Nursery to Class VIII, following the CBSE curriculum pattern — built on morning assembly, steady study, and close contact with families</p>
+          <p class="kicker kicker-hero">Nakardei, Sugauli · East Champaran</p>
+          <h1 id="hero-heading">Shaping confident learners, built on strong values</h1>
+          <p class="hero-motto">“Knowledge, Character &amp; Discipline”</p>
+          <p class="lead">Co-educational, English-medium education from Nursery to Class VIII, following the CBSE curriculum pattern — uniting daily assembly, steady academics, and close care for every child</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#admissions" data-focus-enquiry>
+            <a class="btn btn-brass" href="#admissions" data-focus-enquiry>
               <span>Admission Enquiry</span>
               <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
             </a>
-            <a class="btn btn-outline-navy" href="tel:+918228008442">
+            <a class="btn btn-glass-light" href="tel:+918228008442">
               <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
               <span>082280 08442</span>
             </a>
           </div>
         </div>
 
-        <figure class="photo-figure hero-showcase" id="hero-showcase" aria-label="Interactive campus photograph viewer">
-          <div class="photo-frame ratio-4-3 hero-stage" id="hero-stage">
-            <picture id="hero-picture">
-              <source id="hero-src-avif-lg" media="(min-width: 960px)" type="image/avif"
-                srcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w, public/images/campus/morning-assembly-1079.avif 1079w"
-                sizes="620px">
-              <source id="hero-src-avif" type="image/avif"
-                srcset="public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w"
-                sizes="calc(100vw - 32px)">
-              <source id="hero-src-webp-lg" media="(min-width: 960px)" type="image/webp"
-                srcset="public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w, public/images/campus/morning-assembly-1079.webp 1079w"
-                sizes="620px">
-              <source id="hero-src-webp" type="image/webp"
-                srcset="public/images/campus/morning-assembly-480.webp 480w, public/images/campus/morning-assembly-800.webp 800w"
-                sizes="calc(100vw - 32px)">
-              <img class="pos-hero" id="hero-img"
-                src="public/images/campus/morning-assembly-800.jpg"
-                srcset="public/images/campus/morning-assembly-480.jpg 480w, public/images/campus/morning-assembly-800.jpg 800w"
-                sizes="(min-width: 960px) 620px, calc(100vw - 32px)"
-                width="1079" height="783"
-                fetchpriority="high" decoding="sync"
-                alt="Elevated view of morning assembly at Shehra Public School with uniformed students standing in neat rows inside the brick-paved courtyard">
-            </picture>
-            <div class="hero-stage-progress" aria-hidden="true">
-              <span class="hero-stage-progress-fill" id="hero-progress-fill"></span>
+        <div class="hero-bg-footer">
+          <p class="hero-bg-caption" id="hero-caption" aria-live="polite">Morning assembly in the school courtyard, Nakardei</p>
+          <div class="hero-bg-controls">
+            <div class="hero-dots" role="tablist" aria-label="Choose background campus photograph">
+              <button type="button" class="hero-dot" role="tab" aria-selected="true" aria-label="Show slide 1: Morning assembly" data-hero-slide="0">
+                <span class="hero-dot-track"><span class="hero-dot-fill"></span></span>
+              </button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Show slide 2: Morning physical exercise" data-hero-slide="1" tabindex="-1">
+                <span class="hero-dot-track"><span class="hero-dot-fill"></span></span>
+              </button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Show slide 3: Handprint tree activity" data-hero-slide="2" tabindex="-1">
+                <span class="hero-dot-track"><span class="hero-dot-fill"></span></span>
+              </button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Show slide 4: World Environment Day" data-hero-slide="3" tabindex="-1">
+                <span class="hero-dot-track"><span class="hero-dot-fill"></span></span>
+              </button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Show slide 5: Poster presentation at entrance gate" data-hero-slide="4" tabindex="-1">
+                <span class="hero-dot-track"><span class="hero-dot-fill"></span></span>
+              </button>
             </div>
-            <button type="button" class="hero-zoom-btn" id="hero-zoom-btn" aria-label="View full-size gallery">
-              <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-maximize"/></svg>
+            <button type="button" class="hero-icon-btn hero-play-btn" id="hero-play" aria-label="Pause background slideshow" aria-pressed="true">
+              <svg viewBox="0 0 24 24" class="icon icon-sm icon-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-sm icon-pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
             </button>
           </div>
-
-          <div class="hero-showcase-controls">
-            <div class="hero-slide-tabs" role="tablist" aria-label="Choose campus view">
-              <button type="button" class="hero-slide-tab" role="tab" aria-selected="true" data-hero-slide="0">Assembly</button>
-              <button type="button" class="hero-slide-tab" role="tab" aria-selected="false" data-hero-slide="1" tabindex="-1">Exercise</button>
-              <button type="button" class="hero-slide-tab" role="tab" aria-selected="false" data-hero-slide="2" tabindex="-1">Activity</button>
-              <button type="button" class="hero-slide-tab" role="tab" aria-selected="false" data-hero-slide="3" tabindex="-1">Gate</button>
-            </div>
-            <div class="hero-nav-btns">
-              <span class="hero-slide-counter" id="hero-slide-counter" aria-live="polite">01 / 04</span>
-              <button type="button" class="hero-icon-btn" id="hero-prev" aria-label="Previous campus view">
-                <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg>
-              </button>
-              <button type="button" class="hero-icon-btn hero-play-btn" id="hero-play" aria-label="Play slideshow" aria-pressed="false">
-                <svg viewBox="0 0 24 24" class="icon icon-sm icon-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
-                <svg viewBox="0 0 24 24" class="icon icon-sm icon-pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
-              </button>
-              <button type="button" class="hero-icon-btn" id="hero-next" aria-label="Next campus view">
-                <svg viewBox="0 0 24 24" class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <figcaption class="photo-caption hero-caption" id="hero-caption">Morning assembly in the school courtyard, Nakardei</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
@@ -397,9 +399,9 @@
 
         <div class="about-body">
           <p class="kicker kicker-ruled">About the School</p>
-          <h2 id="about-heading">Steady habits, clear foundations, and care close to home</h2>
-          <p class="prose">Located in Nakardei in Sugauli block, Shehra Public School serves families across nearby villages with daily schooling from the early years through Class VIII. Our entrance gate reads “Come to Learn, Go to Serve” — a simple reminder that good schooling builds both careful study and respect for others</p>
-          <p class="prose">The school brings students together each morning for assembly and exercise (campus signage notes 2024 under the Shehra Welfare Trust). Students wear house colours for team activities and take part in art, observance days, and local sports. For families who need residential care, a hostel option is available — please speak with the school office for current availability and care arrangements</p>
+          <h2 id="about-heading">Strong foundations, steady habits, and personal care</h2>
+          <p class="prose">Located in Nakardei in Sugauli block, Shehra Public School serves families across nearby villages with daily schooling from the early years through Class VIII. Our school culture centres on knowledge, character, and discipline — building careful study habits alongside genuine respect for teachers, classmates, and elders</p>
+          <p class="prose">Each morning begins with assembly and physical exercise in the courtyard (campus signage notes 2024 under the Shehra Welfare Trust). Students wear four house colours for team activities and take part in art projects, school observances, and local sports. For families seeking residential care, a hostel option is available — please speak with the school office for current availability and care arrangements</p>
 
           <dl class="meta-list">
             <div class="meta-row">
@@ -470,7 +472,7 @@
         <div class="section-intro">
           <p class="kicker">School Life</p>
           <h2 id="life-heading">Inside the courtyard and on stage</h2>
-          <p class="lead">Photographs from regular mornings, classroom activities, celebrations, and sports at Shehra Public School. Select any photograph to view it larger</p>
+          <p class="lead">Moments from morning assembly, classroom activities, celebrations, and sports at Shehra Public School. Tap any photograph to view it full size</p>
         </div>
 
         <div class="gallery-grid">
@@ -982,7 +984,7 @@
             <img class="footer-crest" src="public/images/branding/shehra-crest.svg" alt="" aria-hidden="true" width="44" height="44">
             <span class="footer-brand-name">SHEHRA PUBLIC SCHOOL</span>
           </a>
-          <p class="footer-motto">“Come to Learn, Go to Serve”</p>
+          <p class="footer-motto">“Knowledge, Character &amp; Discipline”</p>
           <p class="footer-address">Nakardei, Sugauli, East Champaran, <span class="nowrap">Bihar – 845431</span></p>
         </div>
 
@@ -1083,6 +1085,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=6" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>

@@ -623,8 +623,8 @@
     });
   });
 
-  /* 8. Interactive Hero Campus Showcase (Zero extra ATF bytes; lazy-swaps on demand) */
-  const HERO_SLIDES = [
+  /* 8. Full-Bleed Auto-Playing Hero Background Slideshow (Lazy-hydrates slides 2-5 after LCP) */
+  const HERO_BG_SLIDES = [
     {
       avifLg: 'public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w, public/images/campus/morning-assembly-1079.avif 1079w',
       avifSm: 'public/images/campus/morning-assembly-480.avif 480w, public/images/campus/morning-assembly-800.avif 800w',
@@ -634,10 +634,8 @@
       jpgSet: 'public/images/campus/morning-assembly-480.jpg 480w, public/images/campus/morning-assembly-800.jpg 800w',
       w: 1079,
       h: 783,
-      pos: 'center 45%',
-      alt: 'Elevated view of morning assembly at Shehra Public School with uniformed students standing in neat rows inside the brick-paved courtyard',
-      caption: 'Morning assembly in the school courtyard, Nakardei',
-      lightboxIndex: -1
+      pos: 'center 42%',
+      caption: 'Morning assembly in the school courtyard, Nakardei'
     },
     {
       avifLg: 'public/images/campus/morning-pt-courtyard-480.avif 480w, public/images/campus/morning-pt-courtyard-800.avif 800w, public/images/campus/morning-pt-courtyard-1080.avif 1080w',
@@ -648,10 +646,8 @@
       jpgSet: 'public/images/campus/morning-pt-courtyard-480.jpg 480w, public/images/campus/morning-pt-courtyard-800.jpg 800w',
       w: 1080,
       h: 788,
-      pos: 'center 30%',
-      alt: 'Students in four house colours and formal uniforms performing morning stretching exercises in front of the Shehra Public School building',
-      caption: 'Morning physical exercise in the courtyard in front of the school building',
-      lightboxIndex: -1
+      pos: 'center 28%',
+      caption: 'Daily physical exercise in front of the school building'
     },
     {
       avifLg: 'public/images/classrooms/handprint-tree-activity-480.avif 480w, public/images/classrooms/handprint-tree-activity-800.avif 800w',
@@ -662,10 +658,20 @@
       jpgSet: 'public/images/classrooms/handprint-tree-activity-480.jpg 480w, public/images/classrooms/handprint-tree-activity-800.jpg 800w',
       w: 800,
       h: 589,
-      pos: 'center 22%',
-      alt: 'Five young Shehra Public School students in uniform smiling behind a green handprint tree poster',
-      caption: 'Young learners creating a handprint tree chart during an activity session',
-      lightboxIndex: 0
+      pos: 'center 24%',
+      caption: 'Young learners during a creative handprint tree activity'
+    },
+    {
+      avifLg: 'public/images/events/world-environment-day-480.avif 480w, public/images/events/world-environment-day-800.avif 800w',
+      avifSm: 'public/images/events/world-environment-day-480.avif 480w, public/images/events/world-environment-day-800.avif 800w',
+      webpLg: 'public/images/events/world-environment-day-480.webp 480w, public/images/events/world-environment-day-800.webp 800w',
+      webpSm: 'public/images/events/world-environment-day-480.webp 480w, public/images/events/world-environment-day-800.webp 800w',
+      jpg: 'public/images/events/world-environment-day-800.jpg',
+      jpgSet: 'public/images/events/world-environment-day-480.jpg 480w, public/images/events/world-environment-day-800.jpg 800w',
+      w: 800,
+      h: 590,
+      pos: 'center 32%',
+      caption: 'Students celebrating World Environment Day in the courtyard'
     },
     {
       avifLg: 'public/images/events/poster-presentation-gate-480.avif 480w, public/images/events/poster-presentation-gate-800.avif 800w, public/images/events/poster-presentation-gate-1080.avif 1080w',
@@ -677,91 +683,157 @@
       w: 1080,
       h: 472,
       pos: 'center 42%',
-      alt: 'Group of Shehra Public School students and teachers holding handmade environment and water-saving posters in front of the entrance gate',
-      caption: 'Students and teachers presenting handmade posters at the main entrance gate',
-      lightboxIndex: 4
+      caption: 'Students and teachers presenting handmade posters at the entrance gate'
     }
   ];
 
-  const heroShowcase = document.getElementById('hero-showcase');
-  const heroStage = document.getElementById('hero-stage');
-  const heroImg = document.getElementById('hero-img');
-  const heroAvifLg = document.getElementById('hero-src-avif-lg');
-  const heroAvifSm = document.getElementById('hero-src-avif');
-  const heroWebpLg = document.getElementById('hero-src-webp-lg');
-  const heroWebpSm = document.getElementById('hero-src-webp');
+  const heroSection = document.getElementById('home');
+  const heroLayerEls = Array.from(document.querySelectorAll('.hero-bg-slide[data-bg-slide]'));
+  const heroDots = Array.from(document.querySelectorAll('.hero-dot[data-hero-slide]'));
   const heroCaption = document.getElementById('hero-caption');
-  const heroCounter = document.getElementById('hero-slide-counter');
-  const heroTabs = Array.from(document.querySelectorAll('[data-hero-slide]'));
-  const heroPrev = document.getElementById('hero-prev');
-  const heroNext = document.getElementById('hero-next');
   const heroPlay = document.getElementById('hero-play');
-  const heroZoom = document.getElementById('hero-zoom-btn');
-  const heroProgressFill = document.getElementById('hero-progress-fill');
 
-  if (heroShowcase && heroImg && heroTabs.length) {
-    const SLIDE_MS = 5000;
+  if (heroSection && heroLayerEls.length && heroDots.length) {
+    const SLIDE_MS = 5500;
     let heroIdx = 0;
+    let userPaused = false;
     let isPlaying = false;
     let slideTimer = null;
     let progressRaf = null;
     let cycleStart = 0;
     let touchStartX = null;
 
-    function resetProgressBar() {
+    function hydrateHeroSlide(idx) {
+      const layer = heroLayerEls[idx];
+      const slide = HERO_BG_SLIDES[idx];
+      if (!layer || !slide || layer.querySelector('picture')) return;
+
+      const picture = document.createElement('picture');
+
+      const sAvifLg = document.createElement('source');
+      sAvifLg.media = '(min-width: 960px)';
+      sAvifLg.type = 'image/avif';
+      sAvifLg.srcset = slide.avifLg;
+      sAvifLg.sizes = '100vw';
+      picture.append(sAvifLg);
+
+      const sAvifSm = document.createElement('source');
+      sAvifSm.type = 'image/avif';
+      sAvifSm.srcset = slide.avifSm;
+      sAvifSm.sizes = '100vw';
+      picture.append(sAvifSm);
+
+      const sWebpLg = document.createElement('source');
+      sWebpLg.media = '(min-width: 960px)';
+      sWebpLg.type = 'image/webp';
+      sWebpLg.srcset = slide.webpLg;
+      sWebpLg.sizes = '100vw';
+      picture.append(sWebpLg);
+
+      const sWebpSm = document.createElement('source');
+      sWebpSm.type = 'image/webp';
+      sWebpSm.srcset = slide.webpSm;
+      sWebpSm.sizes = '100vw';
+      picture.append(sWebpSm);
+
+      const img = document.createElement('img');
+      img.src = slide.jpg;
+      img.srcset = slide.jpgSet;
+      img.sizes = '100vw';
+      img.width = slide.w;
+      img.height = slide.h;
+      img.decoding = 'async';
+      img.loading = 'eager';
+      img.alt = '';
+      img.style.objectPosition = slide.pos;
+      picture.append(img);
+
+      layer.append(picture);
+    }
+
+    function updateDotFills(activeIdx, ratio) {
+      heroDots.forEach((dot, i) => {
+        const fill = dot.querySelector('.hero-dot-fill');
+        if (!fill) return;
+        if (i < activeIdx) {
+          fill.style.transform = 'scaleX(1)';
+        } else if (i === activeIdx) {
+          fill.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio)).toFixed(4)})`;
+        } else {
+          fill.style.transform = 'scaleX(0)';
+        }
+      });
+    }
+
+    function cancelProgressTick() {
       if (progressRaf) {
         window.cancelAnimationFrame(progressRaf);
         progressRaf = null;
       }
-      if (heroProgressFill) {
-        heroProgressFill.style.transform = 'scaleX(0)';
-      }
     }
 
     function runProgressTick() {
-      if (!isPlaying || !heroProgressFill) return;
+      if (!isPlaying) return;
       const ratio = Math.min(1, (Date.now() - cycleStart) / SLIDE_MS);
-      heroProgressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      updateDotFills(heroIdx, ratio);
       if (ratio < 1) {
         progressRaf = window.requestAnimationFrame(runProgressTick);
       }
     }
 
+    function restartHeroKenBurns(layer) {
+      if (!layer || reducedMotionMq.matches) return;
+      const img = layer.querySelector('img');
+      if (!img) return;
+      img.style.animation = 'none';
+      void img.offsetWidth;
+      img.style.animation = '';
+    }
+
     function setHeroSlide(nextIndex, moveFocus) {
-      const total = HERO_SLIDES.length;
-      heroIdx = (nextIndex + total) % total;
-      const slide = HERO_SLIDES[heroIdx];
+      const total = HERO_BG_SLIDES.length;
+      const targetIdx = (nextIndex + total) % total;
+      hydrateHeroSlide(targetIdx);
+      hydrateHeroSlide((targetIdx + 1) % total);
 
-      heroImg.classList.add('is-swapping');
-      window.setTimeout(() => {
-        if (heroAvifLg) heroAvifLg.srcset = slide.avifLg;
-        if (heroAvifSm) heroAvifSm.srcset = slide.avifSm;
-        if (heroWebpLg) heroWebpLg.srcset = slide.webpLg;
-        if (heroWebpSm) heroWebpSm.srcset = slide.webpSm;
-        heroImg.srcset = slide.jpgSet;
-        heroImg.src = slide.jpg;
-        heroImg.width = slide.w;
-        heroImg.height = slide.h;
-        heroImg.style.objectPosition = slide.pos;
-        heroImg.alt = slide.alt;
-        heroImg.classList.remove('is-swapping');
-      }, reducedMotionMq.matches ? 0 : 90);
+      heroIdx = targetIdx;
+      const slide = HERO_BG_SLIDES[heroIdx];
 
-      if (heroCaption) heroCaption.textContent = slide.caption;
-      if (heroCounter) heroCounter.textContent = `0${heroIdx + 1} / 0${total}`;
-
-      heroTabs.forEach((tab) => {
-        const selected = Number(tab.dataset.heroSlide) === heroIdx;
-        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-        tab.tabIndex = selected ? 0 : -1;
-        if (selected && moveFocus) tab.focus();
+      heroLayerEls.forEach((layer, i) => {
+        const active = i === heroIdx;
+        layer.classList.toggle('is-active', active);
+        if (active) restartHeroKenBurns(layer);
       });
 
-      if (isPlaying) {
-        cycleStart = Date.now();
-        resetProgressBar();
-        progressRaf = window.requestAnimationFrame(runProgressTick);
+      if (heroCaption) {
+        heroCaption.textContent = slide.caption;
       }
+
+      heroDots.forEach((dot, i) => {
+        const selected = i === heroIdx;
+        dot.setAttribute('aria-selected', selected ? 'true' : 'false');
+        dot.tabIndex = selected ? 0 : -1;
+        if (selected && moveFocus) dot.focus();
+      });
+
+      cycleStart = Date.now();
+      cancelProgressTick();
+      if (isPlaying && !reducedMotionMq.matches) {
+        updateDotFills(heroIdx, 0);
+        progressRaf = window.requestAnimationFrame(runProgressTick);
+      } else {
+        updateDotFills(heroIdx, 1);
+      }
+    }
+
+    function syncPlayButton() {
+      if (!heroPlay) return;
+      heroPlay.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      heroPlay.setAttribute(
+        'aria-label',
+        isPlaying ? 'Pause background slideshow' : 'Play background slideshow'
+      );
+      heroSection.classList.toggle('is-paused', !isPlaying);
     }
 
     function stopSlideshow() {
@@ -770,105 +842,96 @@
         window.clearInterval(slideTimer);
         slideTimer = null;
       }
-      resetProgressBar();
-      if (heroPlay) {
-        heroPlay.setAttribute('aria-pressed', 'false');
-        heroPlay.setAttribute('aria-label', 'Play slideshow');
-      }
+      cancelProgressTick();
+      updateDotFills(heroIdx, 1);
+      syncPlayButton();
     }
 
     function startSlideshow() {
-      if (isPlaying) return;
+      if (isPlaying || reducedMotionMq.matches) return;
       isPlaying = true;
       cycleStart = Date.now();
-      if (heroPlay) {
-        heroPlay.setAttribute('aria-pressed', 'true');
-        heroPlay.setAttribute('aria-label', 'Pause slideshow');
-      }
-      if (!reducedMotionMq.matches) {
-        progressRaf = window.requestAnimationFrame(runProgressTick);
-      }
+      syncPlayButton();
+      hydrateHeroSlide((heroIdx + 1) % HERO_BG_SLIDES.length);
+      progressRaf = window.requestAnimationFrame(runProgressTick);
       slideTimer = window.setInterval(() => {
         if (document.hidden) return;
         setHeroSlide(heroIdx + 1, false);
       }, SLIDE_MS);
     }
 
-    function openHeroInLightbox() {
-      const slide = HERO_SLIDES[heroIdx];
-      if (slide.lightboxIndex >= 0 && triggers[slide.lightboxIndex]) {
-        openLightbox(slide.lightboxIndex, heroZoom || heroImg);
-      } else {
-        const gallerySection = document.getElementById('campus-life');
-        if (gallerySection) {
-          gallerySection.scrollIntoView({ behavior: reducedMotionMq.matches ? 'auto' : 'smooth' });
+    heroDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.heroSlide);
+        setHeroSlide(idx, false);
+        if (isPlaying) {
+          window.clearInterval(slideTimer);
+          slideTimer = window.setInterval(() => {
+            if (document.hidden) return;
+            setHeroSlide(heroIdx + 1, false);
+          }, SLIDE_MS);
         }
-      }
-    }
-
-    heroTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        stopSlideshow();
-        setHeroSlide(Number(tab.dataset.heroSlide), false);
       });
-      tab.addEventListener('keydown', (event) => {
+      dot.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
           event.preventDefault();
-          stopSlideshow();
           const delta = event.key === 'ArrowRight' ? 1 : -1;
           setHeroSlide(heroIdx + delta, true);
         }
       });
     });
 
-    if (heroPrev) {
-      heroPrev.addEventListener('click', () => {
-        stopSlideshow();
-        setHeroSlide(heroIdx - 1, false);
-      });
-    }
-    if (heroNext) {
-      heroNext.addEventListener('click', () => {
-        stopSlideshow();
-        setHeroSlide(heroIdx + 1, false);
-      });
-    }
     if (heroPlay) {
       heroPlay.addEventListener('click', () => {
         if (isPlaying) {
+          userPaused = true;
           stopSlideshow();
         } else {
+          userPaused = false;
           startSlideshow();
         }
       });
     }
-    if (heroZoom) {
-      heroZoom.addEventListener('click', openHeroInLightbox);
-    }
-    heroImg.addEventListener('click', openHeroInLightbox);
 
-    if (heroStage) {
-      heroStage.addEventListener('touchstart', (event) => {
-        if (event.touches && event.touches.length === 1) {
-          touchStartX = event.touches[0].clientX;
-        }
-      }, { passive: true });
-      heroStage.addEventListener('touchend', (event) => {
-        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
-        const dx = event.changedTouches[0].clientX - touchStartX;
-        touchStartX = null;
-        if (Math.abs(dx) >= 40) {
-          stopSlideshow();
-          setHeroSlide(heroIdx + (dx < 0 ? 1 : -1), false);
-        }
-      }, { passive: true });
-    }
+    heroSection.addEventListener('touchstart', (event) => {
+      if (event.touches && event.touches.length === 1) {
+        touchStartX = event.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', (event) => {
+      if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) >= 48) {
+        setHeroSlide(heroIdx + (dx < 0 ? 1 : -1), false);
+      }
+    }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isPlaying) {
-        stopSlideshow();
+      if (document.hidden) {
+        if (isPlaying) stopSlideshow();
+      } else if (!userPaused && !reducedMotionMq.matches && !isConstrained) {
+        startSlideshow();
       }
     });
+
+    // Respect reduced motion & low-data Save-Data mode; auto-play smoothly otherwise
+    if (reducedMotionMq.matches || isConstrained) {
+      stopSlideshow();
+    } else {
+      syncPlayButton();
+      const beginAutoPlay = () => {
+        if (userPaused || document.hidden || isPlaying) return;
+        hydrateHeroSlide(1);
+        startSlideshow();
+      };
+      if (document.readyState === 'complete') {
+        window.setTimeout(beginAutoPlay, 450);
+      } else {
+        window.addEventListener('load', () => window.setTimeout(beginAutoPlay, 450), { once: true });
+      }
+    }
   }
 
   /* 9. Smooth Blur-Fade Scroll Reveal (Below-the-fold only; instant Hero LCP) */

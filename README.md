@@ -75,5 +75,5 @@ Please confirm each item with the school management before treating details as f
 9. **Contact channels**: Confirm WhatsApp is active on `082280 08442`, `shehrapublicschool@gmail.com` is monitored, and supply a permanent canonical Facebook page URL (currently uses a `/share/` link).
 10. **Original un-collaged photographs & consent**: Supply clean original files for the main entrance gate (replacing the retired flyer poster), indoor classrooms, pre-primary activity room, and community gathering. Confirm guardian/school permission for publishing identifiable student photos (especially `handprint-tree-activity`).
 11. **Facilities to advertise**: Confirm operational status before publicly listing CCTV, Wi-Fi, transport/van routes, library, or science/computer labs.
-12. **Official motto preference**: Confirm `Come to Learn, Go to Serve` (painted on the entrance gate pillars).
+12. **Official motto preference**: Site currently displays `Knowledge, Character & Discipline` (confirm whether to keep this or switch to `Come to Learn, Go to Serve` painted on the entrance gate pillars).
 13. **Optional Hindi support**: Confirm whether parents would benefit from a short Hindi summary section or bilingual admission guide.
