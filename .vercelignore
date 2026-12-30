@@ -1,0 +1,7 @@
+.agents/
+.ruff_cache/
+scripts/
+tests/
+.git/
+README.md
+public/images/README.md

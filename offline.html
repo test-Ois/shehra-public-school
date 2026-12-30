@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162B40">
+  <title>Offline — Shehra Public School</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: #FAF8F4;
+      color: #1B2430;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      border-top: 3px solid #8C3B2B;
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border: 1px solid #DCD5C7;
+      border-radius: 6px;
+      padding: 28px 24px;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7D5710;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, 'Iowan Old Style', 'Noto Serif', serif;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: #162B40;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #4E5D6C;
+    }
+    address {
+      font-style: normal;
+      margin: 0 0 20px;
+      padding: 14px 0;
+      border-top: 1px solid #DCD5C7;
+      border-bottom: 1px solid #DCD5C7;
+      font-size: 15px;
+      color: #1B2430;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    a, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font: 600 16px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .call {
+      background: #162B40;
+      color: #FFFFFF;
+      border: 1px solid #162B40;
+    }
+    .retry {
+      background: #FAF8F4;
+      color: #162B40;
+      border: 1px solid #746C60;
+    }
+    a:focus-visible {
+      outline: 3px solid #1D4E6B;
+      outline-offset: 2px;
+    }
+    @media print {
+      body { background: #FFFFFF; border-top: 0; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">No internet connection</p>
+    <h1>Shehra Public School</h1>
+    <p>You appear to be offline right now. Your connection may return in a moment, or you can call the school office directly.</p>
+    <address>
+      Nakardei, Sugauli, East Champaran,<br>
+      Bihar – 845431<br>
+      <strong>Phone:</strong> 082280 08442
+    </address>
+    <div class="actions">
+      <a class="call" href="tel:+918228008442">Call 082280 08442</a>
+      <a class="retry" href="">Try again</a>
+    </div>
+  </main>
+</body>
+</html>
