@@ -2221,7 +2221,7 @@ class Tier1FeatureCoverage(unittest.TestCase):
         self.assertIn("hostel", b_join)
         self.assertIn("not sure", b_join)
 
-    @check(1, "F7", "T1-F7-06", "CSS includes :focus-visible & prefers-reduced-motion; map iframe absent until #load-map")
+    @check(1, "F7", "T1-F7-06", "CSS includes :focus-visible & prefers-reduced-motion; map iframe is lazy-loaded & titled")
     def test_t1_f7_06_focus_motion_and_map_facade(self):
         html_text = read_text_if_exists(ENV.root / "index.html")
         css_blob = "\n".join(
@@ -2233,14 +2233,11 @@ class Tier1FeatureCoverage(unittest.TestCase):
 
         ctx, page, _ = ENV.fresh_page(width=360, height=800, service_workers="block")
         try:
-            self.assertEqual(page.locator("#contact iframe").count(), 0, "#contact must have ZERO initial <iframe>")
-            btn = page.locator("#load-map")
-            self.assertEqual(btn.count(), 1, "Missing #load-map button")
-            btn.scroll_into_view_if_needed()
-            btn.click()
-            page.wait_for_selector("#map-container iframe", timeout=5000)
-            title = page.locator("#map-container iframe").first.get_attribute("title") or ""
-            self.assertTrue(len(title.strip()) >= 5, f"Loaded map iframe missing descriptive title: '{title}'")
+            iframe = page.locator("#map-container iframe")
+            self.assertEqual(iframe.count(), 1, "#map-container must embed the Google Maps iframe")
+            self.assertEqual((iframe.first.get_attribute("loading") or "").lower(), "lazy", "Map iframe must use loading='lazy'")
+            title = iframe.first.get_attribute("title") or ""
+            self.assertTrue(len(title.strip()) >= 5, f"Map iframe missing descriptive title: '{title}'")
         finally:
             ctx.close()
 
@@ -3298,7 +3295,9 @@ class Tier2BoundaryAndEdgeCases(unittest.TestCase):
 
     @check(2, "F7", "T2-REG-03", "Throwing navigator.connection SecurityError does not break page JS")
     def test_t2_reg_03_throwing_nav_connection(self):
-        ctx, page, errs = ENV.fresh_page(width=360, height=800)
+        ctx, page, _ = ENV.fresh_page(width=360, height=800)
+        page_errs: list[str] = []
+        page.on("pageerror", lambda err: page_errs.append(str(err)))
         try:
             page.add_init_script("Object.defineProperty(navigator, 'connection', { get() { throw new DOMException('blocked', 'SecurityError'); }, configurable: true });")
             page.goto(ENV.server.base_url, wait_until="domcontentloaded")
@@ -3308,13 +3307,15 @@ class Tier2BoundaryAndEdgeCases(unittest.TestCase):
             page.locator('[data-lightbox-index="0"]').scroll_into_view_if_needed()
             page.locator('[data-lightbox-index="0"]').click()
             self.assertFalse(page.locator("#lightbox").is_hidden())
-            self.assertEqual(errs, [], f"Page errors when navigator.connection throws: {errs}")
+            self.assertEqual(page_errs, [], f"Page errors when navigator.connection throws: {page_errs}")
         finally:
             ctx.close()
 
     @check(2, "F6", "T2-REG-04", "Form phone validation (strict + Devanagari), debounce, popup throw, URL cap")
     def test_t2_reg_04_form_fuzz_and_resilience(self):
-        ctx, page, errs = ENV.fresh_page(width=360, height=800)
+        ctx, page, _ = ENV.fresh_page(width=360, height=800)
+        page_errs: list[str] = []
+        page.on("pageerror", lambda err: page_errs.append(str(err)))
         try:
             page.add_init_script("window.__waCalls = []; window.open = (u) => { window.__waCalls.push(u); return null; };")
             page.goto(ENV.server.base_url, wait_until="domcontentloaded")
@@ -3347,7 +3348,7 @@ class Tier2BoundaryAndEdgeCases(unittest.TestCase):
             page.fill("#f-message", "Hello")
             page.locator('#enquiry button[type="submit"]').click()
             self.assertGreater(page.locator('#form-status a[href*="wa.me"]').count(), 0)
-            self.assertEqual(errs, [], f"Uncaught errors in form resilience test: {errs}")
+            self.assertEqual(page_errs, [], f"Uncaught errors in form resilience test: {page_errs}")
         finally:
             ctx.close()
 
@@ -3396,22 +3397,24 @@ class Tier2BoundaryAndEdgeCases(unittest.TestCase):
         bad = [x for x in res if x["vsSelf"] < 3.0 or x["vsParent"] < 3.0]
         self.assertEqual(bad, [], f"Low WCAG 1.4.11 border contrast: {bad}")
 
-    @check(2, "F3", "T2-REG-07", "Loaded map caption link >=44px mobile & Enter preserves focus (not BODY)")
+    @check(2, "F3", "T2-REG-07", "Map caption link >=44px mobile & FAQ accordion opens via keyboard Enter")
     def test_t2_reg_07_map_caption_target_and_focus(self):
         ctx, page, _ = ENV.fresh_page(width=360, height=800)
         try:
-            btn = page.locator("#load-map")
-            btn.scroll_into_view_if_needed()
-            btn.focus()
-            page.keyboard.press("Enter")
-            page.wait_for_selector("#map-container iframe", timeout=5000)
+            page.locator("#map-container").scroll_into_view_if_needed()
             info = page.evaluate("""() => {
                 const a = document.querySelector('.map-caption a');
                 const r = a ? a.getBoundingClientRect() : { height: 0 };
-                return { h: r.height, activeTag: document.activeElement ? document.activeElement.tagName : '' };
+                return { h: r.height, hasIframe: !!document.querySelector('#map-container iframe') };
             }""")
+            self.assertTrue(info["hasIframe"], "Missing embedded map iframe")
             self.assertGreaterEqual(info["h"], 44, f".map-caption a height {info['h']} < 44px")
-            self.assertNotEqual(info["activeTag"], "BODY", "Focus dropped to BODY after Enter on #load-map")
+            second_faq = page.locator("#faq details.faq-item").nth(1)
+            self.assertIsNone(second_faq.get_attribute("open"), "Second FAQ item should start collapsed")
+            second_faq.locator("summary").scroll_into_view_if_needed()
+            second_faq.locator("summary").focus()
+            page.keyboard.press("Enter")
+            self.assertIsNotNone(second_faq.get_attribute("open"), "FAQ item did not open on Enter")
         finally:
             ctx.close()
 
@@ -3600,23 +3603,21 @@ class Tier3CrossFeaturePairwise(unittest.TestCase):
         finally:
             ctx.close()
 
-    @check(3, "F2xF6xF7", "T3-06", "Maps facade: zero initial iframe + noopener external link + titled iframe on click")
+    @check(3, "F2xF6xF7", "T3-06", "Embedded map: lazy titled iframe + noopener external Google Maps link")
     def test_t3_06_maps_facade_contract(self):
         ctx, page, _ = ENV.fresh_page(width=360, height=800, service_workers="block")
         try:
-            self.assertEqual(page.locator("#contact iframe").count(), 0)
+            iframe = page.locator("#map-container iframe")
+            self.assertEqual(iframe.count(), 1, "Missing embedded Google Maps iframe")
+            self.assertEqual((iframe.first.get_attribute("loading") or "").lower(), "lazy")
+            title = iframe.first.get_attribute("title") or ""
+            self.assertIn("Shehra Public School", title)
             ext_map = page.locator('#contact a[href*="google.com/maps"]')
             self.assertGreater(ext_map.count(), 0, "Missing direct 'Open in Google Maps' link")
             rel = (ext_map.first.get_attribute("rel") or "").lower()
             self.assertIn("noopener", rel)
             href = ext_map.first.get_attribute("href") or ""
             self.assertIn("845431", href)
-            btn = page.locator("#load-map")
-            btn.scroll_into_view_if_needed()
-            btn.click()
-            page.wait_for_selector("#map-container iframe", timeout=5000)
-            title = page.locator("#map-container iframe").first.get_attribute("title") or ""
-            self.assertIn("Shehra Public School", title)
         finally:
             ctx.close()
 
@@ -3799,32 +3800,19 @@ class Tier4ParentScenarios(unittest.TestCase):
         finally:
             ctx.close()
 
-    @check(4, "F2+F3+F6+F7", "T4-04", "Low-data parent visits #contact, sees zero iframe, checks link, loads map")
+    @check(4, "F2+F3+F6+F7", "T4-04", "Parent checks FAQ, visits #contact, sees embedded lazy map & external link")
     def test_t4_04_low_data_contact_map_facade(self):
-        init_js = """
-        try {
-          Object.defineProperty(navigator, 'connection', {
-            value: { saveData: true, effectiveType: '3g', addEventListener() {}, removeEventListener() {} },
-            configurable: true
-          });
-        } catch (e) {}
-        """
-        ctx, page, external = ENV.fresh_page(
-            width=360, height=800, extra_http_headers={"Save-Data": "on"}, init_script=init_js, service_workers="block"
-        )
+        ctx, page, _ = ENV.fresh_page(width=360, height=800, service_workers="block")
         try:
+            self.assertGreaterEqual(page.locator("#faq details.faq-item").count(), 5, "Expected >=5 FAQ items")
             page.locator("#contact").scroll_into_view_if_needed()
-            page.wait_for_timeout(200)
-            self.assertEqual(page.locator("#contact iframe").count(), 0)
-            self.assertEqual([u for u in external if "maps" in u.lower()], [], "Maps network request fired before click")
+            iframe = page.locator("#map-container iframe").first
+            self.assertTrue(iframe.is_visible(), "Embedded map iframe should be visible at #contact")
+            self.assertEqual((iframe.get_attribute("loading") or "").lower(), "lazy")
+            self.assertTrue((iframe.get_attribute("title") or "").strip())
             direct = page.locator('#contact a[href*="google.com/maps"]').first
             self.assertTrue(direct.is_visible())
             self.assertIn("noopener", (direct.get_attribute("rel") or "").lower())
-            btn = page.locator("#load-map")
-            btn.scroll_into_view_if_needed()
-            btn.click()
-            page.wait_for_selector("#map-container iframe", timeout=5000)
-            self.assertTrue((page.locator("#map-container iframe").first.get_attribute("title") or "").strip())
         finally:
             ctx.close()
 

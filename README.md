@@ -6,15 +6,15 @@ A fast, mobile-first static website for **Shehra Public School**, Nakardei, Suga
 
 ```text
 .
-├── index.html                  # Main single-page site (7 editorial sections)
+├── index.html                  # Main single-page site (8 editorial sections, incl. FAQ & live map)
 ├── offline.html                # Tiny zero-image offline fallback page
 ├── manifest.webmanifest        # Web app manifest
-├── sw.js                       # Low-data versioned Service Worker (sps-v2)
+├── sw.js                       # Low-data versioned Service Worker (sps-v3)
 ├── vercel.json                 # Cache-Control & security headers
 ├── css/
 │   └── styles.css              # Mobile-first Warm Academic Prospectus stylesheet
 ├── js/
-│   └── main.js                 # Menu drawer, lightbox, Maps facade, WhatsApp form, SW
+│   └── main.js                 # Menu drawer, lightbox, WhatsApp form, SW
 ├── scripts/
 │   └── optimize_images.py      # Pillow 13 image optimization & icon generation script
 └── public/
@@ -29,7 +29,7 @@ A fast, mobile-first static website for **Shehra Public School**, Nakardei, Suga
 
 ## Hosting & Asset Paths
 
-Vercel deploys this repository directly from the **repository root** (`https://shehra-public-school.vercel.app/`), NOT with `public/` rewritten to `/`. All HTML, CSS, manifest, and Service Worker references use **relative paths** (`css/styles.css?v=2`, `js/main.js?v=2`, `public/images/...`) so the site works cleanly on Vercel, local static servers, and subpath previews alike.
+Vercel deploys this repository directly from the **repository root** (`https://shehra-public-school.vercel.app/`), NOT with `public/` rewritten to `/`. All HTML, CSS, manifest, and Service Worker references use **relative paths** (`css/styles.css?v=3`, `js/main.js?v=3`, `public/images/...`) so the site works cleanly on Vercel, local static servers, and subpath previews alike.
 
 `vercel.json` sets:
 - `public, max-age=0, must-revalidate` for `/`, `/index.html`, `/offline.html`, `/sw.js`, and `/manifest.webmanifest`.

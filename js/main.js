@@ -2,10 +2,6 @@
   'use strict';
 
   const SCHOOL_PHONE_E164 = '918228008442';
-  const MAPS_EMBED_SRC =
-    'https://www.google.com/maps?q=Nakardei,Sugauli,East%20Champaran,Bihar%20845431&output=embed';
-  const MAPS_LINK_URL =
-    'https://www.google.com/maps/search/?api=1&query=Nakardei+Sugauli+East+Champaran+Bihar+845431';
   const MAX_WA_URL_LEN = 1900;
   const SUBMIT_DEBOUNCE_MS = 600;
 
@@ -286,44 +282,7 @@
     });
   }
 
-  /* 5. Click-to-load Google Maps facade (zero iframe until requested) */
-  const loadMapBtn = document.getElementById('load-map');
-  const mapContainer = document.getElementById('map-container');
-
-  if (loadMapBtn && mapContainer) {
-    loadMapBtn.addEventListener('click', () => {
-      if (mapContainer.querySelector('iframe')) return;
-
-      const iframe = document.createElement('iframe');
-      iframe.className = 'map-frame';
-      iframe.title = 'Shehra Public School location on Google Maps';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.allowFullscreen = true;
-      iframe.src = MAPS_EMBED_SRC;
-
-      const caption = document.createElement('div');
-      caption.className = 'map-caption';
-      const label = document.createElement('span');
-      const pinSpan = document.createElement('span');
-      pinSpan.className = 'nowrap';
-      pinSpan.textContent = 'Bihar – 845431';
-      label.append('Nakardei, Sugauli, East Champaran, ', pinSpan);
-
-      const ext = document.createElement('a');
-      ext.href = MAPS_LINK_URL;
-      ext.target = '_blank';
-      ext.rel = 'noopener noreferrer';
-      ext.textContent = 'Open in Google Maps';
-      caption.append(label, ext);
-
-      mapContainer.replaceChildren(iframe, caption);
-      // Move keyboard focus onto the replacement link so it never drops to <body>.
-      ext.focus();
-    });
-  }
-
-  /* 6. Admission enquiry form: validation + WhatsApp handoff + inline fallback */
+  /* 5. Admission enquiry form: validation + WhatsApp handoff + inline fallback */
   const form = document.getElementById('enquiry');
   const phoneInput = document.getElementById('f-phone');
   const parentInput = document.getElementById('f-parent');
@@ -477,7 +436,7 @@
     });
   }
 
-  /* 7. Offline Service Worker registration */
+  /* 6. Offline Service Worker registration */
   if (
     'serviceWorker' in navigator &&
     (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')

@@ -1160,58 +1160,94 @@ h3 {
   gap: 4px 20px;
 }
 
-.map-container {
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg-band);
-  overflow: hidden;
+/* FAQ Section (Hairline-Ruled Accordion)
+   ========================================================================== */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4.5vw, 48px);
+  align-items: start;
 }
 
-.map-facade {
-  padding: clamp(24px, 4vw, 36px);
+.faq-layout > * {
+  min-width: 0;
+}
+
+.faq-phone-link {
+  font-weight: 600;
+  color: var(--accent-blue);
+  white-space: nowrap;
+}
+
+.faq-list {
+  border-top: 1.5px solid var(--bg-navy);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.faq-item summary {
+  list-style: none;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  min-height: 290px;
-  justify-content: center;
-}
-
-.map-pin-badge {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-paper);
-  color: var(--accent-brick);
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 15px 2px;
+  font-family: var(--font-serif);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--bg-navy);
+  cursor: pointer;
 }
 
-.map-facade h3 {
-  font-size: 1.2rem;
+.faq-item summary::-webkit-details-marker {
+  display: none;
 }
 
-.map-facade p {
+.faq-item summary:hover {
+  color: var(--accent-blue);
+}
+
+.faq-item summary .icon-chevron {
+  color: var(--accent-brass-ink);
+}
+
+.faq-item[open] summary .icon-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 28px 18px 2px;
+  max-width: 66ch;
+}
+
+.faq-answer p {
   margin: 0;
-  max-width: 44ch;
-  font-size: var(--text-sm);
+  font-size: 0.96875rem;
+  line-height: 1.65;
   color: var(--ink-muted);
 }
 
-.map-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 6px;
+.faq-answer a {
+  font-weight: 600;
+}
+
+.map-container {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
 }
 
 .map-frame {
   display: block;
   width: 100%;
-  height: 340px;
+  height: 320px;
   border: 0;
+  background: var(--bg-band);
 }
 
 .map-caption {
@@ -1219,7 +1255,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 12px;
   padding: 10px 14px;
   background: var(--bg-surface);
   border-top: 1px solid var(--rule);
@@ -1232,7 +1268,17 @@ h3 {
   align-items: center;
   gap: 5px;
   min-height: 44px;
+  font-size: var(--text-sm);
   font-weight: 600;
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+
+.map-caption a:hover {
+  color: var(--bg-navy);
+  text-decoration-color: var(--bg-navy);
 }
 
 /* Footer
@@ -1598,6 +1644,10 @@ h3 {
     align-items: baseline;
   }
 
+  .map-frame {
+    height: 360px;
+  }
+
   .footer-grid {
     grid-template-columns: 1.2fr 0.68fr 1.6fr;
     gap: 32px;
@@ -1627,6 +1677,11 @@ h3 {
 
   .admissions-grid {
     grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  .faq-layout {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 56px;
   }
 
   .contact-grid {
@@ -1759,7 +1814,6 @@ h3 {
   .site-nav,
   .hero-actions,
   .zoom-hint,
-  #load-map,
   .mobile-action-bar,
   .lightbox {
     display: none !important;
@@ -1809,6 +1863,7 @@ h3 {
 
   .photo-figure,
   .stage-row,
+  .faq-item,
   .contact-row {
     break-inside: avoid;
   }
